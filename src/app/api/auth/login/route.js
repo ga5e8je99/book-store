@@ -4,6 +4,14 @@ import path from 'path';
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET is not set');
+  return 'dev-only-jwt-secret-change-me';
+}
+
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +22,7 @@ const createToken = (payload) => {
   const body = Buffer.from(
     JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + 3 * 24 * 60 * 60 })
   ).toString('base64url');
-  const secret = process.env.JWT_SECRET || 'jwt-high-security-key';
+  const secret = getJwtSecret();
   const signature = crypto
     .createHmac('sha256', secret)
     .update(`${header}.${body}`)

@@ -8,6 +8,14 @@ const catchAsync = require('express-async-handler');
 const appError = require('../utils/appError');
 const User = require('../models/userModel');
 
+function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET is not set');
+  return 'dev-only-jwt-secret-change-me';
+}
+
+
 const usersFilePath = path.join(__dirname, '../data/users.json');
 
 // Helper to read local users
@@ -36,7 +44,7 @@ const createSendToken = (res, result, statusCode) => {
     } else {
         token = jwt.sign(
             { id: result._id },
-            process.env.JWT_SECRET || 'jwt-higt-security',
+            getJwtSecret(),
             { expiresIn: process.env.JWT_EXPIRE_IN || '3d' }
         );
     }
