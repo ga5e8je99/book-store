@@ -1,119 +1,48 @@
-<div align="center">
+# BookStore
 
-<!-- Animated Header Wave Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=065F46,059669,10B981,34D399&height=200&section=header&text=BookStore%20%E2%80%A2%20Full-Stack%20Platform&fontSize=38&fontAlignY=38&fontColor=ffffff&desc=Modern%20Online%20Bookstore%2C%20Digital%20Library%20%26%20E-Commerce%20System&descAlignY=58&descAlign=50&descSize=15&animation=twinkling" width="100%" alt="BookStore Banner" />
+A demo online bookstore built with Next.js and React. It is a practice project, not a production shop.
 
-<!-- Animated Typing SVG -->
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=2500&pause=1000&color=10B981&center=true&vCenter=true&multiline=false&width=620&height=42&lines=%F0%9F%93%9A+Comprehensive+Book+Catalog+%26+Search;%E2%9A%A1+Express.js+RESTful+API+%26+Mongoose;%F0%9F%94%90+JWT+Authentication+%26+Order+Lifecycles;%F0%9F%9B%92+Persistent+Shopping+Cart+Store" alt="BookStore Capabilities" />
-</p>
+## What it does (checked against the code)
 
-<!-- Tech Stack Badges -->
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.4-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React 19](https://img.shields.io/badge/React-19.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Express.js](https://img.shields.io/badge/Express.js-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![JWT](https://img.shields.io/badge/JWT-Secure_Auth-D63AFF?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
-[![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
+- **Catalog:** 36 books from `data/books.json`, shown on the home, new releases, bestsellers, science and story pages. Books have a title, author, category, price, rating, stock and image.
+- **Cart:** add books, change quantities, quick-view modal. The cart is kept in the browser (`localStorage`).
+- **Accounts:** sign up and log in through the Next.js API routes. Passwords are hashed with bcryptjs and a JWT is set in a cookie. Users are stored in `data/users.json`.
+- **Checkout:** the payment page creates an order record in `data/payments.json` with the customer name, email, phone, address, items and total. The card number is stored masked (last four digits only). Card, cash on delivery and PayPal are options on the form, but **no real payment is processed**.
+- **Profile page:** look up orders by order ID or email and update profile data.
+- **API routes** (`src/app/api`): `books` (list with `category` and `search` filters, add, update, delete), `orders` (list, change status, delete), `payment`, `users`, `settings`, `auth/login`, `auth/signup`. All of them read and write the JSON files in `data/`.
 
-<!-- Animated Skill Icons -->
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=nextjs,react,nodejs,express,mongodb,git&theme=dark" alt="Core Technologies" />
-</p>
+## Second server (Express + MongoDB)
 
-**[System Architecture](#-system-architecture)** • **[Features](#-key-features)** • **[API Documentation](#-api-endpoints)** • **[Local Setup](#-getting-started)**
+`server.js` and `app.js` start a separate Express server (`npm run server`) with `/api/signup`, `/api/login`, `/api/logout` and `/api/payments`. It uses two Mongoose models, `User` and `Payment` (`models/`). It connects to MongoDB only when the `DB` environment variable is set. The Next.js pages do not call this server. They use the API routes above.
 
-</div>
+## Limits, said plainly
 
----
+- No automated tests. Nothing here has been load tested or security tested.
+- The API routes have no authorization checks. Anyone who can reach the app can list, change or delete books, orders and users through them. Do not use this as it is for real customers.
+- Data lives in JSON files. On a host with a read-only or temporary file system (for example Vercel) writes do not persist.
+- No reviews or ratings feature. The home page hero shows fixed marketing numbers (readers, reviews). They are text in the code, not computed from data.
+- No pagination, no sorting options and no ISBN search.
+- The files in `data/` should hold test data only. Do not store real customer data in them.
 
-## 🏛️ System Architecture
+## Run it locally
 
-```mermaid
-flowchart TD
-  subgraph Client ["Client Layer (Next.js 16 & React 19)"]
-    direction TB
-    CATALOG["Book Catalog & Search / Filter UI"]
-    DETAILS["Book Detail View, Ratings & Customer Reviews"]
-    CART["Persistent Shopping Cart & Checkout"]
-  end
+Requirements: Node.js 18 or newer.
 
-  subgraph API ["Server Layer (Express.js REST API)"]
-    direction TB
-    AUTH_ROUTER["Auth Controller (JWT Tokens & bcryptjs)"]
-    BOOK_ROUTER["Books Controller (CRUD, Search & Categories)"]
-    ORDER_ROUTER["Orders Controller (Checkout & Status Updates)"]
-  end
-
-  subgraph Persistence ["Database Layer (MongoDB)"]
-    direction TB
-    BOOKS_COL[("Books & Authors Collection")]
-    ORDERS_COL[("Orders & Invoices Collection")]
-    USERS_COL[("Users & Admin Roles Collection")]
-  end
-
-  Client --> API
-  API --> Persistence
-```
-
----
-
-## ✨ Key Features
-
-### 📚 Extensive Book Catalog & Search
-- Filter books by genre (Fiction, Science, Technology, History, Self-Help).
-- Live search by title, author name, or ISBN.
-- Paginated results with sorting by price, popularity, and publication year.
-
-### ⭐ Reviews & Rating System
-- Verified customer reviews and 5-star ratings.
-- Community feedback displayed on individual book pages.
-
-### 🛒 Shopping Cart & Secure Checkout
-- Add and adjust book quantities with instant price recalculation.
-- Shipping address management and order confirmation receipts.
-- Order history tracking in user profile.
-
-### 🛡️ Secure Backend & Role-Based Access
-- Robust **Express.js** REST API with centralized error handling.
-- Password hashing with **bcryptjs** and token-based authentication via **JWT**.
-- Admin permissions to manage inventory, update pricing, and fulfill orders.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ (or 20+)
-- MongoDB Atlas connection string or local MongoDB instance
-
-### Installation
 ```bash
 git clone https://github.com/ga5e8je99/book-store.git
 cd book-store
 npm install
+cp .env.example .env   # then set your own values
+npm run dev            # Next.js app on http://localhost:3000
+npm run server         # optional: Express server (needs DB in .env)
 ```
 
-### Environment Configuration
-Create a `.env` file in the root directory:
-```env
-PORT=5000
-MONGO_URI=mongodb+srv://...
-JWT_SECRET=your_jwt_secret_key
-```
+Environment variables are listed in `.env.example`: `PORT`, `NODE_ENV`, `DB` (MongoDB connection string, Express server only), `JWT_SECRET`, `JWT_EXPIRE_IN`, `JWT_COOKIE_EXPIRE_IN`. In production the login and signup routes fail if `JWT_SECRET` is not set. Never commit a real `.env`.
 
-### Development
-```bash
-# Start backend server
-npm run server
+## Tech
 
-# In another terminal, start Next.js frontend
-npm run dev
-```
+Next.js 16, React 19, bcryptjs, jsonwebtoken, Express 4, Mongoose 8.
 
-Visit [http://localhost:3000](http://localhost:3000) in your browser.
+## License
 
----
-
-## 📄 License
-This project is licensed under the MIT License.
+No license file is included in this repository yet.

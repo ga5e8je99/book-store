@@ -11,8 +11,6 @@ const spotlightBooks = [
     author: 'Jodi Picoult',
     category: 'Historical Fiction',
     price: 45,
-    rating: '5.0',
-    reviews: '2,840',
     badge: "Editor's Spotlight",
     badgeColor: '#4f46e5',
     image: '/image/image 8.png',
@@ -25,8 +23,6 @@ const spotlightBooks = [
     author: 'K.A. Reynolds',
     category: 'Dark Fantasy',
     price: 52,
-    rating: '4.9',
-    reviews: '1,420',
     badge: '#1 Fantasy Choice',
     badgeColor: '#059669',
     image: '/image/9780778368274 1.png',
@@ -39,8 +35,6 @@ const spotlightBooks = [
     author: 'Astrophysics Foundation',
     category: 'Science & Cosmos',
     price: 45,
-    rating: '5.0',
-    reviews: '3,100',
     badge: 'Essential Science',
     badgeColor: '#d97706',
     image: '/image/32.png',
@@ -116,30 +110,6 @@ export default function HeroSection() {
             </Link>
           </div>
 
-          {/* Social Proof & Trust Strip */}
-          <div className="hero-trust-strip">
-            <div className="hero-avatar-stack">
-              <span className="hero-avatar" style={{ background: '#4f46e5' }}>AR</span>
-              <span className="hero-avatar" style={{ background: '#059669' }}>JD</span>
-              <span className="hero-avatar" style={{ background: '#d97706' }}>MK</span>
-              <span className="hero-avatar" style={{ background: '#e11d48' }}>SL</span>
-              <span className="hero-avatar hero-avatar-plus">+50k</span>
-            </div>
-
-            <div className="hero-trust-info">
-              <div className="hero-trust-stars">
-                <i className="fas fa-star"></i>
-                <i className="fas fa-star"></i>
-                <i className="fas fa-star"></i>
-                <i className="fas fa-star"></i>
-                <i className="fas fa-star"></i>
-                <span className="hero-trust-score">4.9 / 5</span>
-              </div>
-              <p className="hero-trust-label">
-                Trusted by 50,000+ passionate readers &bull; 14,200+ verified 5-star reviews
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Right Column: Interactive 3D Book Spotlight Card */}
@@ -158,12 +128,6 @@ export default function HeroSection() {
                 style={{ background: activeBook.badgeColor }}
               >
                 <i className="fas fa-award"></i> {activeBook.badge}
-              </div>
-
-              <div className="spotlight-rating-pill">
-                <i className="fas fa-star"></i>
-                <span>{activeBook.rating}</span>
-                <span className="spotlight-review-count">({activeBook.reviews})</span>
               </div>
             </div>
 
