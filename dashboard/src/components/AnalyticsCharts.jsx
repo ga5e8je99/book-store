@@ -5,135 +5,79 @@ import React, { useState, useMemo } from 'react';
 export default function AnalyticsCharts({ orders = [], users = [], books = [] }) {
   const [activeTab, setActiveTab] = useState('revenue'); // 'revenue' | 'users'
   const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [timeframe, setTimeframe] = useState('2026');
+  const [timeframe, setTimeframe] = useState(String(new Date().getFullYear()));
 
   // Month names
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  // Base bookstore monthly distribution across the year
-  const monthlyData = useMemo(() => {
-    // Initial benchmark data for all 12 months of the year
-    const baseMonths = [
-      { month: 'Jan', revenue: 1450, orders: 48, newUsers: 14 },
-      { month: 'Feb', revenue: 1820, orders: 62, newUsers: 19 },
-      { month: 'Mar', revenue: 2100, orders: 74, newUsers: 25 },
-      { month: 'Apr', revenue: 1980, orders: 69, newUsers: 22 },
-      { month: 'May', revenue: 2450, orders: 85, newUsers: 34 },
-      { month: 'Jun', revenue: 2890, orders: 102, newUsers: 41 },
-      { month: 'Jul', revenue: 3120, orders: 110, newUsers: 48 },
-      { month: 'Aug', revenue: 2950, orders: 98, newUsers: 42 },
-      { month: 'Sep', revenue: 3400, orders: 120, newUsers: 56 },
-      { month: 'Oct', revenue: 3850, orders: 135, newUsers: 64 },
-      { month: 'Nov', revenue: 0, orders: 0, newUsers: 0 },
-      { month: 'Dec', revenue: 4500, orders: 160, newUsers: 80 }
-    ];
-
-    // Aggregate live orders from DB
-    let liveNovRevenue = 0;
-    let liveNovOrders = 0;
-
-    orders.forEach((o) => {
-      const amt = Number(o.amount) || 0;
-      const date = o.createdAt ? new Date(o.createdAt) : new Date();
-      const mIdx = date.getMonth();
-      if (mIdx === 10) { // November
-        liveNovRevenue += amt;
-        liveNovOrders += 1;
-      } else if (mIdx >= 0 && mIdx < 12) {
-        baseMonths[mIdx].revenue += amt;
-        baseMonths[mIdx].orders += 1;
-      }
+  // Years that have data, plus the current year. Nothing here is hard-coded.
+  const years = useMemo(() => {
+    const set = new Set([String(new Date().getFullYear())]);
+    [...orders, ...users].forEach((r) => {
+      if (r.createdAt) set.add(String(new Date(r.createdAt).getFullYear()));
     });
-
-    // In November, add actual live database metrics on top of monthly base
-    baseMonths[10].revenue = 4120 + liveNovRevenue;
-    baseMonths[10].orders = 145 + liveNovOrders;
-    baseMonths[10].newUsers = 70 + (users.length || 0);
-
-    // Calculate profit (estimated ~72% gross profit margin on books) and cumulative users
-    let runningUsers = 120;
-    return baseMonths.map((item) => {
-      runningUsers += item.newUsers;
-      const profit = Math.round(item.revenue * 0.72);
-      return {
-        ...item,
-        profit,
-        cumulativeUsers: runningUsers
-      };
-    });
+    return [...set].sort().reverse();
   }, [orders, users]);
 
-  // Totals & KPIs
+  // Every figure below is computed from the orders and users returned by the API.
+  const monthlyData = useMemo(() => {
+    const year = Number(timeframe);
+    const months = monthNames.map((month) => ({ month, revenue: 0, orders: 0, newUsers: 0 }));
+    orders.forEach((o) => {
+      if (!o.createdAt) return;
+      const d = new Date(o.createdAt);
+      if (d.getFullYear() !== year) return;
+      months[d.getMonth()].revenue += Number(o.amount) || 0;
+      months[d.getMonth()].orders += 1;
+    });
+    let running = users.filter((u) => u.createdAt && new Date(u.createdAt).getFullYear() < year).length;
+    users.forEach((u) => {
+      if (!u.createdAt) return;
+      const d = new Date(u.createdAt);
+      if (d.getFullYear() === year) months[d.getMonth()].newUsers += 1;
+    });
+    return months.map((m) => {
+      running += m.newUsers;
+      return { ...m, cumulativeUsers: running };
+    });
+  }, [orders, users, timeframe]);
+
   const totalAnnualRevenue = useMemo(() => monthlyData.reduce((acc, m) => acc + m.revenue, 0), [monthlyData]);
-  const totalAnnualProfit = useMemo(() => monthlyData.reduce((acc, m) => acc + m.profit, 0), [monthlyData]);
   const totalAnnualOrders = useMemo(() => monthlyData.reduce((acc, m) => acc + m.orders, 0), [monthlyData]);
-  const maxRevenue = useMemo(() => Math.max(...monthlyData.map((m) => m.revenue)), [monthlyData]);
-  const maxUsers = useMemo(() => Math.max(...monthlyData.map((m) => m.cumulativeUsers)), [monthlyData]);
-  const currentTotalUsers = monthlyData[monthlyData.length - 1]?.cumulativeUsers || 700;
+  const maxRevenue = useMemo(() => Math.max(0, ...monthlyData.map((m) => m.revenue)), [monthlyData]);
+  const maxUsers = useMemo(() => Math.max(0, ...monthlyData.map((m) => m.cumulativeUsers)), [monthlyData]);
+  const currentTotalUsers = monthlyData[monthlyData.length - 1]?.cumulativeUsers || 0;
+  const bestMonth = useMemo(() => {
+    const top = monthlyData.reduce((best, m) => (m.revenue > best.revenue ? m : best), monthlyData[0]);
+    return top && top.revenue > 0 ? top : null;
+  }, [monthlyData]);
 
-  // Best Selling Books calculation
+  // Best sellers: units sold per title, summed from the items of real orders in the selected year.
   const bestSellers = useMemo(() => {
-    // Default top titles with actual catalog data
-    return [
-      {
-        id: 'bs-1',
-        title: 'Atomic Habits',
-        author: 'James Clear',
-        category: 'Best Seller',
-        price: 20.0,
-        unitsSold: 342,
-        revenue: 6840,
-        image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80',
-        badge: '#1 Top Best Seller'
-      },
-      {
-        id: 'bs-2',
-        title: 'Los Compas y la Maldición',
-        author: 'Mikecrack & El Trollino',
-        category: 'Adventure',
-        price: 30.0,
-        unitsSold: 218,
-        revenue: 6540,
-        image: '/image/image 6.png',
-        badge: '#2 Best Seller'
-      },
-      {
-        id: 'bs-3',
-        title: 'Liberation Day: Stories',
-        author: 'George Saunders',
-        category: 'Novels',
-        price: 45.0,
-        unitsSold: 164,
-        revenue: 7380,
-        image: '/image/57.png',
-        badge: '#3 Best Seller'
-      },
-      {
-        id: 'bs-4',
-        title: 'White Cat, Black Dog: Stories',
-        author: 'Kelly Link',
-        category: 'Novels',
-        price: 30.0,
-        unitsSold: 145,
-        revenue: 4350,
-        image: '/image/58.png',
-        badge: '#4 Top Pick'
-      },
-      {
-        id: 'bs-5',
-        title: 'The Psychology of Money',
-        author: 'Morgan Housel',
-        category: 'Science',
-        price: 22.0,
-        unitsSold: 129,
-        revenue: 2838,
-        image: '/image/science.jpg',
-        badge: '#5 Reader Favorite'
-      }
-    ];
-  }, []);
+    const year = Number(timeframe);
+    const byTitle = new Map();
+    orders.forEach((o) => {
+      if (!o.createdAt || new Date(o.createdAt).getFullYear() !== year) return;
+      (Array.isArray(o.items) ? o.items : []).forEach((it) => {
+        const qty = Number(it.quantity) || 1;
+        const price = Number(it.price) || 0;
+        const key = it.id || it.title;
+        const cur = byTitle.get(key) || { id: key, title: it.title, price, unitsSold: 0, revenue: 0, image: it.image };
+        cur.unitsSold += qty;
+        cur.revenue += qty * price;
+        byTitle.set(key, cur);
+      });
+    });
+    return [...byTitle.values()]
+      .map((b) => {
+        const cat = books.find((x) => x.id === b.id || x.title === b.title);
+        return { ...b, author: cat?.author || '', image: b.image || cat?.image || '' };
+      })
+      .sort((x, y) => y.unitsSold - x.unitsSold)
+      .slice(0, 5);
+  }, [orders, books, timeframe]);
 
-  const topSellerMaxRevenue = Math.max(...bestSellers.map((b) => b.revenue));
+  const topSellerMaxRevenue = Math.max(1, ...bestSellers.map((b) => b.revenue));
 
   return (
     <div style={{ marginBottom: '2.5rem' }}>
@@ -152,7 +96,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             Annual Performance &amp; Analytics ({timeframe})
           </h3>
           <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
-            Comprehensive annual breakdown of store profits, customer growth, and top-selling literature.
+            Revenue, customer growth, and top sellers, computed from recorded orders and accounts.
           </p>
         </div>
 
@@ -183,7 +127,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                 transition: 'all 0.15s ease'
               }}
             >
-              <i className="fas fa-dollar-sign"></i> Revenue &amp; Profits
+              <i className="fas fa-dollar-sign"></i> Revenue
             </button>
             <button
               type="button"
@@ -221,8 +165,9 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
               cursor: 'pointer'
             }}
           >
-            <option value="2026">Year 2026 (Live)</option>
-            <option value="2025">Year 2025 (Historical)</option>
+            {years.map((y) => (
+              <option key={y} value={y}>Year {y}</option>
+            ))}
           </select>
         </div>
       </div>
@@ -246,15 +191,10 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
           }}>
             <div>
               <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.05em' }}>
-                {activeTab === 'revenue' ? 'TOTAL ANNUAL REVENUE (EST. PROFIT)' : 'TOTAL REGISTERED READERS'}
+                {activeTab === 'revenue' ? 'TOTAL REVENUE' : 'TOTAL REGISTERED READERS'}
               </div>
               <div style={{ fontSize: '1.8rem', fontWeight: 800, color: activeTab === 'revenue' ? '#34d399' : '#818cf8', marginTop: '2px' }}>
                 {activeTab === 'revenue' ? `$${totalAnnualRevenue.toLocaleString()}` : `${currentTotalUsers.toLocaleString()} Users`}
-                {activeTab === 'revenue' && (
-                  <span style={{ fontSize: '0.9rem', color: '#10b981', marginLeft: '10px', fontWeight: 600 }}>
-                    (${totalAnnualProfit.toLocaleString()} Net Profit)
-                  </span>
-                )}
               </div>
             </div>
 
@@ -265,10 +205,6 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#cbd5e1' }}>
                     <div style={{ width: '12px', height: '12px', background: '#4f46e5', borderRadius: '3px' }}></div>
                     <span>Gross Revenue</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#cbd5e1' }}>
-                    <div style={{ width: '12px', height: '12px', background: '#10b981', borderRadius: '3px' }}></div>
-                    <span>Net Profit (72%)</span>
                   </div>
                 </>
               ) : (
@@ -323,9 +259,8 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                 const isHovered = hoveredIndex === index;
                 const value = activeTab === 'revenue' ? item.revenue : item.cumulativeUsers;
                 const maxVal = activeTab === 'revenue' ? maxRevenue : maxUsers;
-                const heightPercent = Math.max(12, Math.round((value / (maxVal * 1.1)) * 100));
-                const profitHeight = activeTab === 'revenue' ? Math.round(heightPercent * 0.72) : Math.round(heightPercent * 0.3);
-
+                const heightPercent = maxVal > 0 ? Math.max(2, Math.round((value / (maxVal * 1.1)) * 100)) : 0;
+                
                 return (
                   <div
                     key={item.month}
@@ -359,18 +294,15 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                         left: '50%'
                       }}>
                         <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.85rem', marginBottom: '4px' }}>
-                          {item.month} 2026
+                          {item.month} {timeframe}
                         </div>
                         {activeTab === 'revenue' ? (
                           <>
                             <div style={{ color: '#34d399', fontWeight: 700, fontSize: '0.8rem' }}>
                               Revenue: ${item.revenue.toLocaleString()}
                             </div>
-                            <div style={{ color: '#10b981', fontSize: '0.75rem' }}>
-                              Net Profit: ${item.profit.toLocaleString()}
-                            </div>
                             <div style={{ color: '#94a3b8', fontSize: '0.72rem', marginTop: '2px' }}>
-                              Orders: {item.orders} completed
+                              Orders: {item.orders}
                             </div>
                           </>
                         ) : (
@@ -400,14 +332,6 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                       transition: 'all 0.2s ease',
                       border: isHovered ? '1px solid #818cf8' : 'none'
                     }}>
-                      {/* Secondary profit or new users indicator inside bar */}
-                      <div style={{
-                        width: '100%',
-                        height: `${profitHeight}%`,
-                        background: activeTab === 'revenue' ? '#10b981' : '#38bdf8',
-                        borderRadius: '0 0 0 0',
-                        opacity: 0.85
-                      }}></div>
                     </div>
 
                     {/* X-Axis Month Label */}
@@ -438,19 +362,19 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             <div style={{ background: '#0b0f19', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
               <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>BEST MONTH</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
-                December ($4,500)
+                {bestMonth ? `${bestMonth.month} ($${bestMonth.revenue.toLocaleString()})` : 'No orders yet'}
               </div>
             </div>
 
             <div style={{ background: '#0b0f19', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>MONTHLY AVG. PROFIT</div>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>MONTHLY AVG. REVENUE</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#34d399', marginTop: '2px' }}>
-                ${Math.round(totalAnnualProfit / 12).toLocaleString()} / mo
+                ${Math.round(totalAnnualRevenue / 12).toLocaleString()} / mo
               </div>
             </div>
 
             <div style={{ background: '#0b0f19', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>TOTAL COMPLETED ORDERS</div>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>TOTAL ORDERS</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>
                 {totalAnnualOrders.toLocaleString()} Orders
               </div>
@@ -458,7 +382,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
           </div>
         </div>
 
-        {/* Right Column: Best Sellers (الكتب الأكثر مبيعاً) */}
+        {/* Right Column: Best Sellers  */}
         <div className="panel-card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column' }}>
           <div style={{
             display: 'flex',
@@ -474,17 +398,20 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                 Best Sellers Ranking
               </h4>
               <p style={{ color: '#94a3b8', fontSize: '0.78rem', margin: '3px 0 0' }}>
-                Top performing titles by sales volume &amp; earnings.
+                Titles ranked by units sold in recorded orders.
               </p>
             </div>
 
             <span className="badge-status badge-warning" style={{ fontSize: '0.72rem' }}>
-              Top 5 Literature
+              Top 5
             </span>
           </div>
 
           {/* Ranked List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', flex: 1 }}>
+            {bestSellers.length === 0 && (
+              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>No sales recorded for {timeframe}.</div>
+            )}
             {bestSellers.map((book, idx) => {
               const sharePercent = Math.round((book.revenue / topSellerMaxRevenue) * 100);
               const rankColor = idx === 0 ? '#d97706' : idx === 1 ? '#475569' : idx === 2 ? '#b45309' : '#334155';

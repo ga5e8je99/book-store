@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
+import { query, userFromRow } from '../../../../lib/db';
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
@@ -15,7 +14,6 @@ function getJwtSecret() {
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const usersFilePath = path.join(process.cwd(), 'data', 'users.json');
 
 const createToken = (payload) => {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
@@ -30,20 +28,6 @@ const createToken = (payload) => {
   return `${header}.${body}.${signature}`;
 };
 
-const getLocalUsers = () => {
-  try {
-    if (!fs.existsSync(usersFilePath)) {
-      fs.mkdirSync(path.dirname(usersFilePath), { recursive: true });
-      fs.writeFileSync(usersFilePath, JSON.stringify([]));
-      return [];
-    }
-    const data = fs.readFileSync(usersFilePath, 'utf8');
-    return JSON.parse(data || '[]');
-  } catch (e) {
-    return [];
-  }
-};
-
 export async function POST(request) {
   try {
     const { email, password } = await request.json();
@@ -55,8 +39,8 @@ export async function POST(request) {
       );
     }
 
-    const users = getLocalUsers();
-    const user = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+    const { rows } = await query('SELECT * FROM users WHERE lower(email) = lower($1)', [email]);
+    const user = rows[0];
 
     if (!user) {
       return NextResponse.json(
@@ -65,7 +49,7 @@ export async function POST(request) {
       );
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
       return NextResponse.json(
         { status: 'fail', success: false, message: 'Invalid email or password' },
@@ -73,10 +57,9 @@ export async function POST(request) {
       );
     }
 
-    const token = createToken({ id: user._id || user.id });
+    const token = createToken({ id: user.id });
 
-    const safeUser = { ...user };
-    delete safeUser.password;
+    const safeUser = userFromRow(user);
 
     const response = NextResponse.json({
       status: 'success',

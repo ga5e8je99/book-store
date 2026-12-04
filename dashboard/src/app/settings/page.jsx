@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from '../../lib/api';
 
 export default function StoreSettingsPage() {
   const [settings, setSettings] = useState({
@@ -28,7 +29,7 @@ export default function StoreSettingsPage() {
   const fetchSettings = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:3000/api/settings');
+      const res = await fetch(`${API_BASE}/api/settings`);
       const data = await res.json();
       if (data.data?.settings) {
         setSettings(data.data.settings);
@@ -46,7 +47,7 @@ export default function StoreSettingsPage() {
 
   const saveSettings = async (updated) => {
     try {
-      const res = await fetch('http://localhost:3000/api/settings', {
+      const res = await fetch(`${API_BASE}/api/settings`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updated)
@@ -131,7 +132,7 @@ export default function StoreSettingsPage() {
           <div>
             <h3 className="panel-title">
               <i className="fas fa-bullhorn text-primary" style={{ color: '#4f46e5' }}></i>
-              Live Store Announcement Bar
+              Store Announcement Bar
             </h3>
             <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
               Control the top announcement banner displayed on the storefront home page.

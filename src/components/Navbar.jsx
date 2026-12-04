@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { allBooks } from '../data/books';
+import useBooks from '../lib/useBooks';
 
 export default function Navbar() {
+  const { allBooks } = useBooks();
   const pathname = usePathname();
   const { totalCount, cartShaking, openModal } = useCart();
   const { user, isClient, logout } = useAuth();

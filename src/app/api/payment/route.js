@@ -1,36 +1,15 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { query, orderFromRow } from '../../../lib/db';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-
-const paymentsFilePath = path.join(process.cwd(), 'data', 'payments.json');
-
-const getLocalPayments = () => {
-  try {
-    if (!fs.existsSync(paymentsFilePath)) {
-      fs.mkdirSync(path.dirname(paymentsFilePath), { recursive: true });
-      fs.writeFileSync(paymentsFilePath, JSON.stringify([]));
-      return [];
-    }
-    const data = fs.readFileSync(paymentsFilePath, 'utf8');
-    return JSON.parse(data || '[]');
-  } catch (e) {
-    return [];
-  }
-};
-
-const saveLocalPayments = (payments) => {
-  fs.mkdirSync(path.dirname(paymentsFilePath), { recursive: true });
-  fs.writeFileSync(paymentsFilePath, JSON.stringify(payments, null, 2));
-};
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
+const json = (body, status = 200) => NextResponse.json(body, { status, headers: corsHeaders });
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: corsHeaders });
@@ -39,39 +18,18 @@ export async function OPTIONS() {
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const email = searchParams.get('email');
-    const orderId = searchParams.get('orderId');
-
-    let payments = getLocalPayments();
-
-    if (email) {
-      payments = payments.filter((p) => {
-        const pEmail = (p.customerEmail || p.email || '').toLowerCase();
-        const pName = (p.customerName || p.cardName || '').toLowerCase();
-        const target = email.toLowerCase();
-        return pEmail === target || pName === target;
-      });
-    }
-
-    if (orderId) {
-      payments = payments.filter((p) => {
-        const id = (p.orderId || p._id || p.id || '').toLowerCase();
-        return id.includes(orderId.toLowerCase());
-      });
-    }
-
-    // Sort newest first
-    payments.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-
-    return NextResponse.json(
-      { status: 'success', count: payments.length, data: { orders: payments } },
-      { headers: corsHeaders }
+    const email = searchParams.get('email')?.toLowerCase().trim() || null;
+    const orderId = searchParams.get('orderId')?.toLowerCase().trim() || null;
+    const { rows } = await query(
+      `SELECT * FROM orders
+       WHERE ($1::text IS NULL OR lower(customer_email) = $1 OR lower(customer_name) = $1)
+         AND ($2::text IS NULL OR lower(order_ref) LIKE '%' || $2 || '%' OR lower(id) LIKE '%' || $2 || '%')
+       ORDER BY created_at DESC`,
+      [email, orderId]
     );
+    return json({ status: 'success', count: rows.length, data: { orders: rows.map(orderFromRow) } });
   } catch (err) {
-    return NextResponse.json(
-      { status: 'error', message: err.message },
-      { status: 500, headers: corsHeaders }
-    );
+    return json({ status: 'error', message: err.message }, 500);
   }
 }
 
@@ -79,74 +37,50 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const {
-      cardNumber,
-      expiryDate,
-      cardName,
-      customerName,
-      customerEmail,
-      email,
-      phone,
-      address,
-      city,
-      items,
-      paymentMethod = 'card'
+      cardNumber, cardName, customerName, customerEmail, email, phone, address, city, items,
+      paymentMethod = 'card',
     } = body;
 
     const amount = Number(body.amount || body.price || 0);
     const orderRef = body.orderId || 'ORD-' + Math.floor(100000 + Math.random() * 900000);
 
-    let maskedCard = null;
+    // Only a masked label is stored. The full card number is never saved.
+    let cardLabel;
     if (paymentMethod === 'card') {
-      const cleanCard = (cardNumber || '').replace(/\s+/g, '');
-      maskedCard = '****-****-****-' + (cleanCard.slice(-4) || '4242');
+      const last4 = String(cardNumber || '').replace(/\D/g, '').slice(-4);
+      cardLabel = last4 ? '****-****-****-' + last4 : 'Card';
     } else if (paymentMethod === 'cod') {
-      maskedCard = 'Cash on Delivery (COD)';
+      cardLabel = 'Cash on Delivery (COD)';
     } else {
-      maskedCard = 'PayPal Express';
+      cardLabel = 'PayPal Express';
     }
 
-    const payments = getLocalPayments();
+    const list = Array.isArray(items) ? items : [];
+    const itemsCount = list.length
+      ? list.reduce((sum, it) => sum + (Number(it.quantity) || 1), 0)
+      : Number(body.itemsCount) || 1;
 
-    const newOrder = {
-      _id: 'ord_' + Date.now(),
-      orderId: orderRef,
-      cardNumber: maskedCard,
-      cardName: customerName || cardName || 'Valued Customer',
-      customerName: customerName || cardName || 'Valued Customer',
-      customerEmail: customerEmail || email || '',
-      phone: phone || '',
-      shippingAddress: {
-        address: address || '',
-        city: city || ''
-      },
-      items: Array.isArray(items) ? items : [],
-      itemsCount: Array.isArray(items) ? items.reduce((sum, it) => sum + (it.quantity || 1), 0) : (body.itemsCount || 1),
-      amount,
-      paymentMethod, // 'cod' | 'card' | 'paypal'
-      status: 'processing', // 'processing' | 'shipped' | 'delivered' | 'cancelled'
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-
-    payments.push(newOrder);
-    saveLocalPayments(payments);
-
-    return NextResponse.json(
+    const { rows } = await query(
+      `INSERT INTO orders (id,order_ref,customer_name,customer_email,phone,address,city,items,items_count,amount,payment_method,card_label)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,$11,$12) RETURNING *`,
+      [
+        'ord_' + Date.now(), orderRef,
+        customerName || cardName || 'Customer', customerEmail || email || '',
+        phone || '', address || '', city || '',
+        JSON.stringify(list), itemsCount, amount, paymentMethod, cardLabel,
+      ]
+    );
+    const order = orderFromRow(rows[0]);
+    return json(
       {
         status: 'success',
         success: true,
-        message: paymentMethod === 'cod' 
-          ? 'Cash on delivery order placed successfully' 
-          : 'Payment processed successfully',
-        data: { result: newOrder, order: newOrder }
-      },
-      { headers: corsHeaders }
+        message: paymentMethod === 'cod' ? 'Cash on delivery order placed successfully' : 'Order recorded successfully',
+        data: { result: order, order },
+      }
     );
   } catch (err) {
     console.error('Payment error:', err);
-    return NextResponse.json(
-      { status: 'error', success: false, message: 'Internal server error' },
-      { status: 500, headers: corsHeaders }
-    );
+    return json({ status: 'error', success: false, message: 'Internal server error' }, 500);
   }
 }
