@@ -6,6 +6,7 @@ A demo online bookstore built with Next.js and React. It is a practice project, 
 
 - **Catalog:** 36 books from `data/books.json`, shown on the home, new releases, bestsellers, science and story pages. Books have a title, author, category, price, rating, stock and image.
 - **Cart:** add books, change quantities, quick-view modal. The cart is kept in the browser (`localStorage`).
+- **Promo code:** the cart accepts the code `BOOK20` for a 20% discount (hard-coded in `CartContext.jsx`).
 - **Accounts:** sign up and log in through the Next.js API routes. Passwords are hashed with bcryptjs and a JWT is set in a cookie. Users are stored in `data/users.json`.
 - **Checkout:** the payment page creates an order record in `data/payments.json` with the customer name, email, phone, address, items and total. The card number is stored masked (last four digits only). Card, cash on delivery and PayPal are options on the form, but **no real payment is processed**.
 - **Profile page:** look up orders by order ID or email and update profile data.

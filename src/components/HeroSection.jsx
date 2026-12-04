@@ -80,7 +80,7 @@ export default function HeroSection() {
 
           {/* Editorial Subtext */}
           <p className="hero-pro-subtext">
-            Immerse yourself in over 15,000 hand-curated titles — from award-winning fiction and timeless classics to groundbreaking science. Fast, carbon-neutral delivery straight to your doorstep.
+            Browse fiction, science and more, add books to your bag and check out.
           </p>
 
           {/* Quick Category Chips */}
