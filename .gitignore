@@ -24,3 +24,8 @@ yarn-error.log*
 
 # Local environment files
 .env*.local
+
+# Environment files (never commit real values)
+.env
+.env.*
+!.env.example
