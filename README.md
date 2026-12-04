@@ -10,7 +10,7 @@ A demo online bookstore built with Next.js and React. It is a practice project, 
 - **Accounts:** sign up and log in through the Next.js API routes. Passwords are hashed with bcryptjs and a JWT is set in a cookie. Users are stored in the `users` table.
 - **Checkout:** the payment page creates a row in the `orders` table with the customer name, email, phone, address, items and total. The card number is stored masked (last four digits only). Card, cash on delivery and PayPal are options on the form, but **no real payment is processed**.
 - **Profile page:** look up orders by order ID or email and update profile data.
-- **API routes** (`src/app/api`): `books` (list with `category` and `search` filters, add, update, delete), `orders` (list, change status, delete), `payment`, `users`, `settings`, `auth/login`, `auth/signup`. All of them read and write PostgreSQL through `pg` (`src/lib/db.js`). The schema is in `db/schema.sql`.
+- **API routes** (`src/app/api`): `books` (list with `category` and `search` filters, add, update, delete), `orders` (list, change status, delete), `payment`, `users`, `settings`, `auth/login`, `auth/signup`. All of them read and write PostgreSQL through `pg` (`src/lib/db.js`). The schema is in `src/lib/schema.mjs`.
 
 ## Second server (Express + MongoDB)
 
@@ -20,7 +20,7 @@ A demo online bookstore built with Next.js and React. It is a practice project, 
 
 - No automated tests. Nothing here has been load tested or security tested.
 - The API routes have no authorization checks. Anyone who can reach the app can list, change or delete books, orders and users through them. Do not use this as it is for real customers.
-- Needs a PostgreSQL database (`DATABASE_URL`). Tables are created by `npm run db:setup`, which also loads the 36 seed books. It was tested against a local Postgres-compatible engine and the API routes were exercised with real requests. It has not been run against a hosted Postgres yet.
+- Needs a PostgreSQL database (`DATABASE_URL`). Tables are created, and the 36 seed books loaded once, on the first request to an empty database (or with `npm run db:setup`). It was tested against a local Postgres-compatible engine and the API routes were exercised with real requests. It has not been run against a hosted Postgres yet.
 - No reviews or ratings feature. The home page hero shows fixed marketing numbers (readers, reviews). They are text in the code, not computed from data.
 - No pagination, no sorting options and no ISBN search.
 - Seed data is demo data (including the placeholder author text on some books). Do not store real customer data until the routes have authorization.

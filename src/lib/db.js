@@ -1,4 +1,7 @@
 import { Pool } from 'pg';
+import { setupDatabase } from './setup.mjs';
+import seedBooks from '../../data/books.json';
+import seedSettings from '../../data/settings.json';
 
 // One pool per server instance. On Vercel, set DATABASE_URL (a pooled
 // connection string is best for serverless).
@@ -19,7 +22,29 @@ export function getPool() {
   return pool;
 }
 
-export const query = (text, params) => getPool().query(text, params);
+// First query on a fresh database creates the tables and loads the seed once.
+let ready;
+async function ensureReady() {
+  if (!ready) {
+    ready = (async () => {
+      const client = await getPool().connect();
+      try {
+        await setupDatabase(client, seedBooks, seedSettings);
+      } finally {
+        client.release();
+      }
+    })().catch((e) => {
+      ready = undefined;
+      throw e;
+    });
+  }
+  return ready;
+}
+
+export const query = async (text, params) => {
+  await ensureReady();
+  return getPool().query(text, params);
+};
 
 const iso = (d) => (d ? new Date(d).toISOString() : undefined);
 

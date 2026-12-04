@@ -1,3 +1,5 @@
+// Table definitions. Used by scripts/db-setup.mjs and by the first request on a fresh database.
+export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS books (
   id          TEXT PRIMARY KEY,
   title       TEXT NOT NULL,
@@ -50,3 +52,4 @@ CREATE TABLE IF NOT EXISTS settings (
   data       JSONB NOT NULL DEFAULT '{}'::jsonb,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+`;
