@@ -19,7 +19,7 @@ A demo online bookstore built with Next.js and React. It is a practice project, 
 ## Limits, said plainly
 
 - No automated tests. Nothing here has been load tested or security tested.
-- The API routes have no authorization checks. Anyone who can reach the app can list, change or delete books, orders and users through them. Do not use this as it is for real customers.
+- **The API has no authentication or authorization.** Anyone who knows the URL can read the list of users and orders (names, emails, addresses) and add, change or delete books, orders and users, including from the admin dashboard, which has no login either. This is a demo. Do not enter real personal data, and do not use it for real customers until auth is added.
 - Needs a PostgreSQL database (`DATABASE_URL`). Tables are created, and the 36 seed books loaded once, on the first request to an empty database (or with `npm run db:setup`). It was tested against a local Postgres-compatible engine and the API routes were exercised with real requests. It has not been run against a hosted Postgres yet.
 - No reviews or ratings feature. The home page hero shows fixed marketing numbers (readers, reviews). They are text in the code, not computed from data.
 - No pagination, no sorting options and no ISBN search.
