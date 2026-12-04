@@ -2,9 +2,10 @@
 
 import React from 'react';
 import BookCard from '../../components/BookCard';
-import { categoryBooks } from '../../data/books';
+import useBooks from '../../lib/useBooks';
 
 export default function SciencePage() {
+  const { categoryBooks } = useBooks();
   const books = categoryBooks.science;
 
   return (

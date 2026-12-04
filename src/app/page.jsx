@@ -5,11 +5,12 @@ import Link from 'next/link';
 import HeroSection from '../components/HeroSection';
 import FeaturesBanner from '../components/FeaturesBanner';
 import BookCard from '../components/BookCard';
-import { homeBooks } from '../data/books';
+import useBooks from '../lib/useBooks';
 import { useCart } from '../context/CartContext';
 
 export default function HomePage() {
   const { showToast } = useCart();
+  const { homeBooks } = useBooks();
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
   const handleNewsletterSubmit = (e) => {

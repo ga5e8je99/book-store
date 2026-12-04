@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
+import { query, userFromRow } from '../../../../lib/db';
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
@@ -15,7 +14,6 @@ function getJwtSecret() {
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const usersFilePath = path.join(process.cwd(), 'data', 'users.json');
 
 const createToken = (payload) => {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
@@ -30,25 +28,6 @@ const createToken = (payload) => {
   return `${header}.${body}.${signature}`;
 };
 
-const getLocalUsers = () => {
-  try {
-    if (!fs.existsSync(usersFilePath)) {
-      fs.mkdirSync(path.dirname(usersFilePath), { recursive: true });
-      fs.writeFileSync(usersFilePath, JSON.stringify([]));
-      return [];
-    }
-    const data = fs.readFileSync(usersFilePath, 'utf8');
-    return JSON.parse(data || '[]');
-  } catch (e) {
-    return [];
-  }
-};
-
-const saveLocalUsers = (users) => {
-  fs.mkdirSync(path.dirname(usersFilePath), { recursive: true });
-  fs.writeFileSync(usersFilePath, JSON.stringify(users, null, 2));
-};
-
 export async function POST(request) {
   try {
     const { name, email, password } = await request.json();
@@ -60,34 +39,24 @@ export async function POST(request) {
       );
     }
 
-    const users = getLocalUsers();
-    const existing = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
-
-    if (existing) {
+    const existing = await query('SELECT 1 FROM users WHERE lower(email) = lower($1)', [email]);
+    if (existing.rowCount > 0) {
       return NextResponse.json(
         { status: 'fail', success: false, message: 'Email is already registered' },
         { status: 400 }
       );
     }
 
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const inserted = await query(
+      'INSERT INTO users (id, name, email, password_hash) VALUES ($1,$2,$3,$4) RETURNING *',
+      ['usr_' + Date.now(), name, email, hashedPassword]
+    );
+    const newUser = inserted.rows[0];
 
-    const newUser = {
-      _id: 'usr_' + Date.now(),
-      name,
-      email,
-      password: hashedPassword,
-      createdAt: new Date().toISOString()
-    };
+    const token = createToken({ id: newUser.id });
 
-    users.push(newUser);
-    saveLocalUsers(users);
-
-    const token = createToken({ id: newUser._id });
-
-    const safeUser = { ...newUser };
-    delete safeUser.password;
+    const safeUser = userFromRow(newUser);
 
     const response = NextResponse.json(
       {

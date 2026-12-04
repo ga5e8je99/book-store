@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { API_BASE } from '../lib/api';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -46,13 +47,13 @@ export default function Sidebar() {
       {/* Footer Link to Public Store */}
       <div className="sidebar-footer">
         <a
-          href="http://localhost:3000"
+          href={API_BASE}
           target="_blank"
           rel="noopener noreferrer"
           className="store-live-btn"
-          title="Open live customer store"
+          title="Open the store"
         >
-          <span><i className="fas fa-external-link-alt me-2" style={{ marginRight: '6px' }}></i> Live Store</span>
+          <span><i className="fas fa-external-link-alt me-2" style={{ marginRight: '6px' }}></i> Open Store</span>
           <i className="fas fa-arrow-right"></i>
         </a>
       </div>

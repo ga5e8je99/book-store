@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from '../../lib/api';
 
 export default function CustomersPage() {
   const [users, setUsers] = useState([]);
@@ -17,7 +18,7 @@ export default function CustomersPage() {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:3000/api/users');
+      const res = await fetch(`${API_BASE}/api/users`);
       const data = await res.json();
       setUsers(data.data?.users || []);
     } catch (e) {
@@ -34,7 +35,7 @@ export default function CustomersPage() {
   const handleDeleteUser = async (user) => {
     if (confirm(`Are you sure you want to permanently delete customer account "${user.name || user.email}"?`)) {
       try {
-        const res = await fetch(`http://localhost:3000/api/users?id=${user._id || user.id}&email=${encodeURIComponent(user.email)}`, {
+        const res = await fetch(`${API_BASE}/api/users?id=${user._id || user.id}&email=${encodeURIComponent(user.email)}`, {
           method: 'DELETE'
         });
         if (res.ok) {
@@ -52,7 +53,7 @@ export default function CustomersPage() {
   const handleClearTestUsers = async () => {
     if (confirm('Are you sure you want to delete all fake test accounts (@example.com / @test.com)?')) {
       try {
-        const res = await fetch('http://localhost:3000/api/users', {
+        const res = await fetch(`${API_BASE}/api/users`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'clear_test_users' })
@@ -89,7 +90,7 @@ export default function CustomersPage() {
     if (selectedIds.length === 0) return;
     if (confirm(`Are you sure you want to permanently delete ${selectedIds.length} selected reader accounts?`)) {
       try {
-        const res = await fetch('http://localhost:3000/api/users', {
+        const res = await fetch(`${API_BASE}/api/users`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ids: selectedIds })

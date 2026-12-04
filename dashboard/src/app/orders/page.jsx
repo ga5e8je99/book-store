@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from '../../lib/api';
 
 export default function OrdersSalesPage() {
   const [orders, setOrders] = useState([]);
@@ -18,7 +19,7 @@ export default function OrdersSalesPage() {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:3000/api/orders');
+      const res = await fetch(`${API_BASE}/api/orders`);
       const data = await res.json();
       setOrders(data.data?.orders || []);
     } catch (e) {
@@ -34,7 +35,7 @@ export default function OrdersSalesPage() {
 
   const handleStatusChange = async (orderId, newStatus) => {
     try {
-      const res = await fetch('http://localhost:3000/api/orders', {
+      const res = await fetch(`${API_BASE}/api/orders`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: orderId, status: newStatus })
@@ -53,7 +54,7 @@ export default function OrdersSalesPage() {
   const handleDeleteOrder = async (orderId) => {
     if (confirm(`Are you sure you want to permanently delete order #${orderId.slice(-6)}? This action cannot be undone.`)) {
       try {
-        const res = await fetch(`http://localhost:3000/api/orders?id=${orderId}`, {
+        const res = await fetch(`${API_BASE}/api/orders?id=${orderId}`, {
           method: 'DELETE'
         });
         if (res.ok) {
@@ -71,7 +72,7 @@ export default function OrdersSalesPage() {
   const handleClearTestOrders = async () => {
     if (confirm('Are you sure you want to delete all legacy test transactions and keep only real customer orders with items?')) {
       try {
-        const res = await fetch('http://localhost:3000/api/orders', {
+        const res = await fetch(`${API_BASE}/api/orders`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'clear_tests' })
@@ -108,7 +109,7 @@ export default function OrdersSalesPage() {
     if (selectedIds.length === 0) return;
     if (confirm(`Are you sure you want to permanently delete ${selectedIds.length} selected orders?`)) {
       try {
-        const res = await fetch('http://localhost:3000/api/orders', {
+        const res = await fetch(`${API_BASE}/api/orders`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ids: selectedIds })

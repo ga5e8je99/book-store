@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AnalyticsCharts from '../components/AnalyticsCharts';
+import { API_BASE } from '../lib/api';
 
 export default function DashboardOverviewPage() {
   const [stats, setStats] = useState({
@@ -16,14 +17,15 @@ export default function DashboardOverviewPage() {
   const [rawUsers, setRawUsers] = useState([]);
   const [recentOrders, setRecentOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
 
   useEffect(() => {
     async function loadData() {
       try {
         const [ordersRes, booksRes, usersRes] = await Promise.all([
-          fetch('http://localhost:3000/api/orders').then((r) => r.json()),
-          fetch('http://localhost:3000/api/books').then((r) => r.json()),
-          fetch('http://localhost:3000/api/users').then((r) => r.json())
+          fetch(`${API_BASE}/api/orders`).then((r) => r.json()),
+          fetch(`${API_BASE}/api/books`).then((r) => r.json()),
+          fetch(`${API_BASE}/api/users`).then((r) => r.json())
         ]);
 
         const orders = ordersRes.data?.orders || [];
@@ -43,9 +45,10 @@ export default function DashboardOverviewPage() {
           usersCount: users.length
         });
 
-        setRecentOrders(orders.slice(-5).reverse());
+        setRecentOrders(orders.slice(0, 5));
       } catch (e) {
         console.error('Failed to fetch dashboard data:', e);
+        setLoadError(`Could not load data from ${API_BASE}`);
       } finally {
         setLoading(false);
       }
@@ -56,7 +59,7 @@ export default function DashboardOverviewPage() {
 
   const handleStatusChange = async (orderId, newStatus) => {
     try {
-      const res = await fetch('http://localhost:3000/api/orders', {
+      const res = await fetch(`${API_BASE}/api/orders`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: orderId, status: newStatus })
@@ -73,14 +76,17 @@ export default function DashboardOverviewPage() {
 
   return (
     <div>
+      {loadError && (
+        <div className="panel-card" style={{ color: '#f87171', fontWeight: 700 }}>{loadError}. Figures below are not available.</div>
+      )}
       {/* KPI Stat Cards Grid */}
       <div className="stat-cards-grid">
         <div className="stat-card">
           <div className="stat-card-info">
             <h5>Total Revenue</h5>
             <div className="stat-card-value">${stats.revenue.toFixed(2)}</div>
-            <div className="stat-card-change positive">
-              <i className="fas fa-arrow-up"></i> +18.4% from last month
+            <div className="stat-card-change neutral">
+              <i className="fas fa-receipt"></i> Sum of recorded orders
             </div>
           </div>
           <div className="stat-card-icon icon-emerald">
@@ -90,10 +96,10 @@ export default function DashboardOverviewPage() {
 
         <div className="stat-card">
           <div className="stat-card-info">
-            <h5>Completed Orders</h5>
+            <h5>Total Orders</h5>
             <div className="stat-card-value">{stats.ordersCount}</div>
-            <div className="stat-card-change positive">
-              <i className="fas fa-arrow-up"></i> +12 new this week
+            <div className="stat-card-change neutral">
+              <i className="fas fa-shopping-bag"></i> All recorded orders
             </div>
           </div>
           <div className="stat-card-icon icon-indigo">
@@ -103,10 +109,10 @@ export default function DashboardOverviewPage() {
 
         <div className="stat-card">
           <div className="stat-card-info">
-            <h5>Active Titles</h5>
+            <h5>Titles</h5>
             <div className="stat-card-value">{stats.booksCount}</div>
             <div className="stat-card-change neutral">
-              <i className="fas fa-book"></i> In stock &amp; catalogued
+              <i className="fas fa-book"></i> In the catalog
             </div>
           </div>
           <div className="stat-card-icon icon-amber">
@@ -116,10 +122,10 @@ export default function DashboardOverviewPage() {
 
         <div className="stat-card">
           <div className="stat-card-info">
-            <h5>Registered Readers</h5>
+            <h5>Registered Users</h5>
             <div className="stat-card-value">{stats.usersCount}</div>
-            <div className="stat-card-change positive">
-              <i className="fas fa-arrow-up"></i> +4 signed up today
+            <div className="stat-card-change neutral">
+              <i className="fas fa-users"></i> Registered accounts
             </div>
           </div>
           <div className="stat-card-icon icon-rose">
@@ -215,7 +221,7 @@ export default function DashboardOverviewPage() {
             Quick Add Book
           </h4>
           <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '16px' }}>
-            Add a new title, price, and category directly to the live customer catalog.
+            Add a new title, price, and category directly to the customer catalog.
           </p>
           <Link href="/books" className="btn-primary-admin" style={{ display: 'inline-flex' }}>
             Open Books Catalog

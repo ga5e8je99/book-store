@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from '../../lib/api';
 
 const CATEGORIES = [
   'All',
@@ -48,7 +49,7 @@ export default function BooksManagerPage() {
   const fetchBooks = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:3000/api/books');
+      const res = await fetch(`${API_BASE}/api/books`);
       const data = await res.json();
       setBooks(data.data?.books || []);
     } catch (e) {
@@ -97,7 +98,7 @@ export default function BooksManagerPage() {
     try {
       if (editingBook) {
         // Update Book
-        const res = await fetch('http://localhost:3000/api/books', {
+        const res = await fetch(`${API_BASE}/api/books`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ id: editingBook.id, ...formData })
@@ -111,7 +112,7 @@ export default function BooksManagerPage() {
         }
       } else {
         // Create Book
-        const res = await fetch('http://localhost:3000/api/books', {
+        const res = await fetch(`${API_BASE}/api/books`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
@@ -132,7 +133,7 @@ export default function BooksManagerPage() {
   const handleDelete = async (book) => {
     if (confirm(`Are you sure you want to delete "${book.title}" from the store catalog?`)) {
       try {
-        const res = await fetch(`http://localhost:3000/api/books?id=${book.id}`, {
+        const res = await fetch(`${API_BASE}/api/books?id=${book.id}`, {
           method: 'DELETE'
         });
         if (res.ok) {
@@ -166,7 +167,7 @@ export default function BooksManagerPage() {
     if (selectedIds.length === 0) return;
     if (confirm(`Are you sure you want to permanently delete ${selectedIds.length} selected books from the catalog?`)) {
       try {
-        const res = await fetch('http://localhost:3000/api/books', {
+        const res = await fetch(`${API_BASE}/api/books`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ids: selectedIds })
@@ -213,7 +214,7 @@ export default function BooksManagerPage() {
               Book Titles Inventory ({books.length})
             </h3>
             <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
-              Add, edit, and organize all books visible to customers on the live storefront.
+              Add, edit, and organize all books visible to customers on the storefront.
             </p>
           </div>
 
