@@ -8,8 +8,8 @@ import Toast from '../components/Toast';
 import AosInit from '../components/AosInit';
 
 export const metadata = {
-  title: 'BookStore — Premier Modern Reading Platform',
-  description: 'Curated literature, bestselling thrillers, science discovery and modern fiction with instant delivery.',
+  title: 'BookStore — A Full-Stack Bookstore Demo',
+  description: 'A demo bookstore: 36 books, a shopping bag, JWT accounts, and a checkout that saves the order. No payments.',
 };
 
 export default function RootLayout({ children }) {
