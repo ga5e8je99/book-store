@@ -152,7 +152,7 @@ export default function SignupPage() {
         {/* Right Visual Column */}
         <div className="auth-visual-column">
           <div className="auth-mark" aria-hidden="true">
-            <svg viewBox="0 0 150 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 150 108" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="0" y="26" width="22" height="74" rx="1.5" fill="#00baa7" />
               <rect x="18" y="26" width="2" height="74" fill="rgba(255,255,255,0.35)" />
               <rect x="4" y="56" width="14" height="2" fill="rgba(13,21,38,0.45)" />
@@ -172,8 +172,8 @@ export default function SignupPage() {
                 <rect x="115" y="24" width="2" height="76" fill="rgba(255,255,255,0.32)" />
                 <rect x="104" y="52" width="11" height="2" fill="rgba(255,255,255,0.55)" />
               </g>
-              <path d="M0 104h150" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
-              <path d="M0 110h80" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
+              <path d="M0 100.5h150" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+              <path d="M0 106.5h80" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
             </svg>
           </div>
           <span className="auth-eyebrow">New account</span>
