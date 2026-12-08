@@ -161,94 +161,51 @@ export default function PaymentPage() {
 
     return (
       <div className="payment-page-wrapper">
-        <div className="payment-form-card" style={{ maxWidth: '640px', margin: '3rem auto', textAlign: 'center', padding: '3.5rem 2rem' }}>
-          <div style={{
-            width: '76px',
-            height: '76px',
-            borderRadius: '50%',
-            background: 'rgba(0, 186, 167, 0.16)',
-            color: '#00776e',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '2.4rem',
-            margin: '0 auto 1.5rem',
-            border: '2px solid rgba(0, 186, 167, 0.40)'
-          }}>
-            <i className="fas fa-check"></i>
+        <div className="order-receipt">
+          <div className="order-receipt-head">
+            <span className="order-receipt-eyebrow">Order confirmed</span>
+            <span className="order-receipt-mark" aria-hidden="true" />
           </div>
 
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, marginBottom: '8px', color: '#0d1526' }}>
+          <h2 className="order-receipt-title">
             {isCod ? 'Order Placed Successfully!' : 'Payment Received!'}
           </h2>
-          <p style={{ color: '#6b768d', marginBottom: '24px', fontSize: '1rem', lineHeight: '1.6' }}>
-            Thank you, <b>{orderComplete.customer}</b>. We have registered your order and our dispatch team has begun packaging your books.
-            {isCod && ' You will pay with cash directly upon delivery.'}
+          <p className="order-receipt-lede">
+            Thank you, <strong>{orderComplete.customer}</strong>. We have registered your order and our dispatch team has begun packaging your books.
+            {isCod ? ' You will pay with cash directly upon delivery.' : ''}
           </p>
 
-          <div style={{
-            background: '#f6f8fb',
-            border: '1px solid #e5e9f0',
-            borderRadius: '14px',
-            padding: '22px',
-            marginBottom: '28px',
-            textAlign: 'left'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.95rem' }}>
-              <span style={{ color: '#6b768d' }}>Order Reference:</span>
-              <span style={{ fontWeight: 800, color: '#00776e', fontFamily: 'monospace' }}>#{orderComplete.orderId}</span>
+          <dl className="order-receipt-rows">
+            <div className="order-receipt-row">
+              <dt>Order reference</dt>
+              <dd className="order-receipt-mono order-receipt-accent">#{orderComplete.orderId}</dd>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.95rem' }}>
-              <span style={{ color: '#6b768d' }}>Payment Mode:</span>
-              <span style={{ fontWeight: 700, color: isCod ? '#00776e' : '#0d1526' }}>
+            <div className="order-receipt-row">
+              <dt>Payment mode</dt>
+              <dd className={isCod ? 'order-receipt-accent' : undefined}>
                 {isCod ? 'Cash on Delivery (COD)' : 'Credit Card (Paid)'}
-              </span>
+              </dd>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.95rem' }}>
-              <span style={{ color: '#6b768d' }}>Total Order Value:</span>
-              <span style={{ fontWeight: 900, color: '#0d1526', fontSize: '1.1rem' }}>${orderComplete.total.toFixed(2)}</span>
+            <div className="order-receipt-row">
+              <dt>Total order value</dt>
+              <dd className="order-receipt-mono order-receipt-total">${orderComplete.total.toFixed(2)}</dd>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '0.95rem' }}>
-              <span style={{ color: '#6b768d' }}>Contact Phone:</span>
-              <span style={{ fontWeight: 700, color: '#2b364e' }}>{orderComplete.phone}</span>
+            <div className="order-receipt-row">
+              <dt>Contact phone</dt>
+              <dd className="order-receipt-mono">{orderComplete.phone}</dd>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem' }}>
-              <span style={{ color: '#6b768d' }}>Destination:</span>
-              <span style={{ fontWeight: 600, color: '#2b364e', maxWidth: '65%', textAlign: 'right' }}>{orderComplete.address}</span>
+            <div className="order-receipt-row">
+              <dt>Destination</dt>
+              <dd>{orderComplete.address}</dd>
             </div>
-          </div>
+          </dl>
 
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link
-              href="/profile"
-              className="btn-pay-now"
-              style={{
-                textDecoration: 'none',
-                background: '#00776e',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '14px 28px'
-              }}
-            >
-              <i className="fas fa-truck-fast"></i> Track Shipment in Profile &rarr;
+          <div className="order-receipt-actions">
+            <Link href="/profile" className="order-receipt-btn order-receipt-btn-primary">
+              <i className="fas fa-truck-fast" aria-hidden="true"></i> Track shipment in profile
             </Link>
-
-            <Link
-              href="/"
-              className="btn-pay-now"
-              style={{
-                textDecoration: 'none',
-                background: '#0d1526',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '14px 24px'
-              }}
-            >
-              <i className="fas fa-home"></i> Return to Home
+            <Link href="/" className="order-receipt-btn">
+              <i className="fas fa-arrow-left" aria-hidden="true"></i> Return to home
             </Link>
           </div>
         </div>
@@ -389,43 +346,20 @@ export default function PaymentPage() {
               </button>
             </div>
 
-            {/* COD Explanation Card */}
+            {/* COD Explanation */}
             {paymentMethod === 'cod' && (
-              <div style={{
-                background: 'rgba(0, 186, 167, 0.08)',
-                border: '1.5px solid rgba(0, 186, 167, 0.40)',
-                borderRadius: '14px',
-                padding: '22px',
-                margin: '1.5rem 0'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
-                  <div style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '12px',
-                    background: '#00776e',
-                    color: '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '1.25rem'
-                  }}>
-                    <i className="fas fa-hand-holding-dollar"></i>
-                  </div>
-                  <div>
-                    <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0b4f4a' }}>
-                      Pay Cash Upon Doorstep Delivery
-                    </div>
-                    <div style={{ fontSize: '0.86rem', color: '#00776e' }}>
-                      Inspect your package first and pay the courier directly in cash.
-                    </div>
-                  </div>
+              <div className="cod-block">
+                <div className="cod-block-head">
+                  <span className="cod-eyebrow">Payment method</span>
+                  <span className="cod-value">Cash on Delivery</span>
                 </div>
-
-                <ul style={{ margin: '12px 0 0 16px', padding: 0, fontSize: '0.88rem', color: '#0b4f4a', lineHeight: '1.7' }}>
-                  <li><i className="fas fa-check text-success me-2"></i> No credit card or pre-payment details required right now.</li>
-                  <li><i className="fas fa-check text-success me-2"></i> Courier will call your phone prior to arrival to coordinate handover.</li>
-                  <li><i className="fas fa-check text-success me-2"></i> Track your package milestone progress anytime in your Profile.</li>
+                <p className="cod-note">
+                  No online transaction needed. You settle the amount with the courier when your books arrive.
+                </p>
+                <ul className="cod-facts">
+                  <li>No credit card or pre-payment details required right now.</li>
+                  <li>Courier will call your phone prior to arrival to coordinate handover.</li>
+                  <li>Track your package milestone progress anytime in your Profile.</li>
                 </ul>
               </div>
             )}

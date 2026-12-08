@@ -114,13 +114,28 @@ export default function LoginPage() {
 
         {/* Right Visual Column */}
         <div className="auth-visual-column">
-          <img src="/image/undraw_book_lover_re_rwjy.svg" alt="Reading" />
+          <div className="auth-mark" aria-hidden="true">
+            <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="34" width="9" height="66" rx="1.5" fill="#00baa7" />
+              <rect x="15" y="18" width="9" height="82" rx="1.5" fill="#00776e" />
+              <rect x="30" y="44" width="9" height="56" rx="1.5" fill="rgba(0,186,167,0.45)" />
+              <rect x="45" y="10" width="9" height="90" rx="1.5" fill="rgba(0,186,167,0.22)" />
+              <rect x="60" y="28" width="9" height="72" rx="1.5" fill="#00776e" />
+              <path d="M0 108h220" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+              <path d="M0 116h110" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
+            </svg>
+          </div>
+          <span className="auth-eyebrow">Member access</span>
           <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '8px' }}>
             Unlimited Stories Await
           </h3>
           <p style={{ color: '#93a0b8', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
             Unlock exclusive literary member perks, personalized author recommendations, and order tracking.
           </p>
+          <div className="auth-meta">
+            <span>BookStore</span>
+            <span>Cairo &middot; EG</span>
+          </div>
         </div>
       </div>
     </div>
