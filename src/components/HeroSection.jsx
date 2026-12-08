@@ -12,7 +12,7 @@ const spotlightBooks = [
     category: 'Historical Fiction',
     price: 45,
     badge: "Editor's Spotlight",
-    badgeColor: '#4f46e5',
+    badgeColor: '#00776e',
     image: '/image/image 8.png',
     quote: 'A profound and thrilling masterpiece crossing centuries, exploring courage, identity, and the power of written word.',
     description: 'A dazzling novel of two women separated by centuries, daring to fight for their creative voices in a society governed by men.'
@@ -24,7 +24,7 @@ const spotlightBooks = [
     category: 'Dark Fantasy',
     price: 52,
     badge: '#1 Fantasy Choice',
-    badgeColor: '#059669',
+    badgeColor: '#00776e',
     image: '/image/9780778368274 1.png',
     quote: 'An astonishing dark fantasy romance rich with mythological depth, sprayed edges, and breathtaking illustrations.',
     description: 'Deluxe collector edition exploring an epic quest where ancient secrets and forbidden love clash under siege.'
@@ -36,7 +36,7 @@ const spotlightBooks = [
     category: 'Science & Cosmos',
     price: 45,
     badge: 'Essential Science',
-    badgeColor: '#d97706',
+    badgeColor: '#00776e',
     image: '/image/32.png',
     quote: 'The ultimate visual guide to our cosmos from quantum gravitational fields to uncharted interstellar galaxies.',
     description: 'An unforgettable journey across galaxies, black holes, and the foundational astrophysical discoveries of modern science.'

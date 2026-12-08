@@ -21,7 +21,7 @@ export default function SciencePage() {
       <section className="section-wrapper">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: '#e0f2fe', color: '#0284c7' }}>
+            <div className="section-title-icon" style={{ background: 'rgba(0, 186, 167, 0.10)', color: '#00776e' }}>
               <i className="fas fa-flask"></i>
             </div>
             Science Catalog ({books.length})

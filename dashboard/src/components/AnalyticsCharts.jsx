@@ -92,10 +92,10 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
       }}>
         <div>
           <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '10px', margin: 0 }}>
-            <i className="fas fa-chart-line" style={{ color: '#4f46e5' }}></i>
+            <i className="fas fa-chart-line" style={{ color: '#00baa7' }}></i>
             Annual Performance &amp; Analytics ({timeframe})
           </h3>
-          <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
+          <p style={{ color: '#93a0b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
             Revenue, customer growth, and top sellers, computed from recorded orders and accounts.
           </p>
         </div>
@@ -103,18 +103,18 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           {/* Chart View Switcher */}
           <div style={{
-            background: '#1e293b',
+            background: '#1e2939',
             padding: '4px',
             borderRadius: '8px',
             display: 'flex',
-            border: '1px solid #334155'
+            border: '1px solid #2b364e'
           }}>
             <button
               type="button"
               onClick={() => setActiveTab('revenue')}
               style={{
-                background: activeTab === 'revenue' ? '#4f46e5' : 'transparent',
-                color: activeTab === 'revenue' ? '#ffffff' : '#94a3b8',
+                background: activeTab === 'revenue' ? '#00baa7' : 'transparent',
+                color: activeTab === 'revenue' ? '#ffffff' : '#93a0b8',
                 border: 'none',
                 padding: '6px 14px',
                 borderRadius: '6px',
@@ -133,8 +133,8 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
               type="button"
               onClick={() => setActiveTab('users')}
               style={{
-                background: activeTab === 'users' ? '#4f46e5' : 'transparent',
-                color: activeTab === 'users' ? '#ffffff' : '#94a3b8',
+                background: activeTab === 'users' ? '#00baa7' : 'transparent',
+                color: activeTab === 'users' ? '#ffffff' : '#93a0b8',
                 border: 'none',
                 padding: '6px 14px',
                 borderRadius: '6px',
@@ -155,8 +155,8 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             value={timeframe}
             onChange={(e) => setTimeframe(e.target.value)}
             style={{
-              background: '#1e293b',
-              border: '1px solid #334155',
+              background: '#1e2939',
+              border: '1px solid #2b364e',
               color: '#ffffff',
               padding: '7px 12px',
               borderRadius: '8px',
@@ -183,17 +183,17 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #1e293b',
+            borderBottom: '1px solid #1e2939',
             paddingBottom: '1rem',
             marginBottom: '1.25rem',
             flexWrap: 'wrap',
             gap: '12px'
           }}>
             <div>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.05em' }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#93a0b8', letterSpacing: '0.05em' }}>
                 {activeTab === 'revenue' ? 'TOTAL REVENUE' : 'TOTAL REGISTERED READERS'}
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: activeTab === 'revenue' ? '#34d399' : '#818cf8', marginTop: '2px' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: activeTab === 'revenue' ? '#00d3bd' : '#46ecd5', marginTop: '2px' }}>
                 {activeTab === 'revenue' ? `$${totalAnnualRevenue.toLocaleString()}` : `${currentTotalUsers.toLocaleString()} Users`}
               </div>
             </div>
@@ -202,19 +202,19 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '0.82rem' }}>
               {activeTab === 'revenue' ? (
                 <>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#cbd5e1' }}>
-                    <div style={{ width: '12px', height: '12px', background: '#4f46e5', borderRadius: '3px' }}></div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#c9d2e2' }}>
+                    <div style={{ width: '12px', height: '12px', background: '#00baa7', borderRadius: '3px' }}></div>
                     <span>Gross Revenue</span>
                   </div>
                 </>
               ) : (
                 <>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#cbd5e1' }}>
-                    <div style={{ width: '12px', height: '12px', background: '#4f46e5', borderRadius: '3px' }}></div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#c9d2e2' }}>
+                    <div style={{ width: '12px', height: '12px', background: '#00baa7', borderRadius: '3px' }}></div>
                     <span>Cumulative Readers</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#cbd5e1' }}>
-                    <div style={{ width: '12px', height: '12px', background: '#38bdf8', borderRadius: '3px' }}></div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#c9d2e2' }}>
+                    <div style={{ width: '12px', height: '12px', background: '#93a0b8', borderRadius: '3px' }}></div>
                     <span>Monthly New Signups</span>
                   </div>
                 </>
@@ -282,8 +282,8 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                       <div style={{
                         position: 'absolute',
                         bottom: `${heightPercent + 10}%`,
-                        background: '#0f172a',
-                        border: '1px solid #4f46e5',
+                        background: '#0d1526',
+                        border: '1px solid #00baa7',
                         borderRadius: '8px',
                         padding: '8px 12px',
                         boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
@@ -298,19 +298,19 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                         </div>
                         {activeTab === 'revenue' ? (
                           <>
-                            <div style={{ color: '#34d399', fontWeight: 700, fontSize: '0.8rem' }}>
+                            <div style={{ color: '#00d3bd', fontWeight: 700, fontSize: '0.8rem' }}>
                               Revenue: ${item.revenue.toLocaleString()}
                             </div>
-                            <div style={{ color: '#94a3b8', fontSize: '0.72rem', marginTop: '2px' }}>
+                            <div style={{ color: '#93a0b8', fontSize: '0.72rem', marginTop: '2px' }}>
                               Orders: {item.orders}
                             </div>
                           </>
                         ) : (
                           <>
-                            <div style={{ color: '#818cf8', fontWeight: 700, fontSize: '0.8rem' }}>
+                            <div style={{ color: '#46ecd5', fontWeight: 700, fontSize: '0.8rem' }}>
                               Total Readers: {item.cumulativeUsers}
                             </div>
-                            <div style={{ color: '#38bdf8', fontSize: '0.75rem' }}>
+                            <div style={{ color: '#93a0b8', fontSize: '0.75rem' }}>
                               New Signups: +{item.newUsers}
                             </div>
                           </>
@@ -323,14 +323,14 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                       width: '100%',
                       maxWidth: '34px',
                       height: `${heightPercent}%`,
-                      background: isHovered ? '#6366f1' : '#4f46e5',
+                      background: isHovered ? '#00d3bd' : '#00baa7',
                       borderRadius: '6px 6px 0 0',
                       position: 'relative',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'flex-end',
                       transition: 'all 0.2s ease',
-                      border: isHovered ? '1px solid #818cf8' : 'none'
+                      border: isHovered ? '1px solid #46ecd5' : 'none'
                     }}>
                     </div>
 
@@ -339,7 +339,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                       marginTop: '8px',
                       fontSize: '0.75rem',
                       fontWeight: isHovered ? 800 : 600,
-                      color: isHovered ? '#ffffff' : '#94a3b8',
+                      color: isHovered ? '#ffffff' : '#93a0b8',
                       transition: 'color 0.2s ease'
                     }}>
                       {item.month}
@@ -357,24 +357,24 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             gap: '12px',
             marginTop: '1.25rem',
             paddingTop: '1rem',
-            borderTop: '1px solid #1e293b'
+            borderTop: '1px solid #1e2939'
           }}>
-            <div style={{ background: '#0b0f19', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>BEST MONTH</div>
+            <div style={{ background: '#080c16', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e2939' }}>
+              <div style={{ fontSize: '0.72rem', color: '#93a0b8', fontWeight: 600 }}>BEST MONTH</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
                 {bestMonth ? `${bestMonth.month} ($${bestMonth.revenue.toLocaleString()})` : 'No orders yet'}
               </div>
             </div>
 
-            <div style={{ background: '#0b0f19', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>MONTHLY AVG. REVENUE</div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#34d399', marginTop: '2px' }}>
+            <div style={{ background: '#080c16', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e2939' }}>
+              <div style={{ fontSize: '0.72rem', color: '#93a0b8', fontWeight: 600 }}>MONTHLY AVG. REVENUE</div>
+              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#00d3bd', marginTop: '2px' }}>
                 ${Math.round(totalAnnualRevenue / 12).toLocaleString()} / mo
               </div>
             </div>
 
-            <div style={{ background: '#0b0f19', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>TOTAL ORDERS</div>
+            <div style={{ background: '#080c16', padding: '10px 14px', borderRadius: '8px', border: '1px solid #1e2939' }}>
+              <div style={{ fontSize: '0.72rem', color: '#93a0b8', fontWeight: 600 }}>TOTAL ORDERS</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>
                 {totalAnnualOrders.toLocaleString()} Orders
               </div>
@@ -388,7 +388,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #1e293b',
+            borderBottom: '1px solid #1e2939',
             paddingBottom: '1rem',
             marginBottom: '1rem'
           }}>
@@ -397,7 +397,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                 <i className="fas fa-crown" style={{ color: '#fbbf24' }}></i>
                 Best Sellers Ranking
               </h4>
-              <p style={{ color: '#94a3b8', fontSize: '0.78rem', margin: '3px 0 0' }}>
+              <p style={{ color: '#93a0b8', fontSize: '0.78rem', margin: '3px 0 0' }}>
                 Titles ranked by units sold in recorded orders.
               </p>
             </div>
@@ -410,19 +410,19 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
           {/* Ranked List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', flex: 1 }}>
             {bestSellers.length === 0 && (
-              <div style={{ color: '#94a3b8', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>No sales recorded for {timeframe}.</div>
+              <div style={{ color: '#93a0b8', fontSize: '0.85rem', textAlign: 'center', padding: '2rem 0' }}>No sales recorded for {timeframe}.</div>
             )}
             {bestSellers.map((book, idx) => {
               const sharePercent = Math.round((book.revenue / topSellerMaxRevenue) * 100);
-              const rankColor = idx === 0 ? '#d97706' : idx === 1 ? '#475569' : idx === 2 ? '#b45309' : '#334155';
+              const rankColor = idx === 0 ? '#d97706' : idx === 1 ? '#39445c' : idx === 2 ? '#b45309' : '#2b364e';
               const rankBadge = `#${idx + 1}`;
 
               return (
                 <div
                   key={book.id}
                   style={{
-                    background: '#0b0f19',
-                    border: '1px solid #1e293b',
+                    background: '#080c16',
+                    border: '1px solid #1e2939',
                     borderRadius: '10px',
                     padding: '10px 12px',
                     display: 'flex',
@@ -457,7 +457,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                       height: '48px',
                       objectFit: 'cover',
                       borderRadius: '4px',
-                      background: '#1e293b',
+                      background: '#1e2939',
                       flexShrink: 0
                     }}
                   />
@@ -474,16 +474,16 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                     }}>
                       {book.title}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#93a0b8', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>{book.author}</span>
                       <span>&bull;</span>
-                      <span style={{ color: '#34d399', fontWeight: 600 }}>${book.price.toFixed(2)}</span>
+                      <span style={{ color: '#00d3bd', fontWeight: 600 }}>${book.price.toFixed(2)}</span>
                     </div>
 
                     {/* Progress Bar of Sales Volume */}
                     <div style={{
                       height: '5px',
-                      background: '#1e293b',
+                      background: '#1e2939',
                       borderRadius: '999px',
                       marginTop: '6px',
                       overflow: 'hidden'
@@ -491,7 +491,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
                       <div style={{
                         height: '100%',
                         width: `${sharePercent}%`,
-                        background: idx === 0 ? '#fbbf24' : '#4f46e5',
+                        background: idx === 0 ? '#fbbf24' : '#00baa7',
                         borderRadius: '999px'
                       }}></div>
                     </div>
@@ -499,10 +499,10 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
 
                   {/* Units & Revenue */}
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ fontWeight: 800, color: '#34d399', fontSize: '0.88rem' }}>
+                    <div style={{ fontWeight: 800, color: '#00d3bd', fontSize: '0.88rem' }}>
                       ${book.revenue.toLocaleString()}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.72rem', color: '#93a0b8', fontWeight: 600 }}>
                       {book.unitsSold} sold
                     </div>
                   </div>

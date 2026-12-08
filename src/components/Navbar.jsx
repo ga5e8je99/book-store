@@ -143,7 +143,7 @@ export default function Navbar() {
             {showDropdown && (
               <div className="suggestions-dropdown">
                 {suggestions.length === 0 ? (
-                  <div style={{ padding: '14px', color: '#64748b', fontSize: '0.88rem', textAlign: 'center' }}>
+                  <div style={{ padding: '14px', color: '#6b768d', fontSize: '0.88rem', textAlign: 'center' }}>
                     <i className="fas fa-search me-1"></i> No books found matching &quot;<b>{searchQuery}</b>&quot;
                   </div>
                 ) : (
@@ -250,7 +250,7 @@ export default function Navbar() {
         {isMobileSearchOpen && (
           <div className="mobile-search-bar" ref={mobileSearchRef}>
             <div className="mobile-search-input-box">
-              <i className="fas fa-search" style={{ color: '#64748b' }}></i>
+              <i className="fas fa-search" style={{ color: '#6b768d' }}></i>
               <input
                 type="text"
                 autoFocus
@@ -262,7 +262,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  style={{ background: 'none', border: 'none', color: '#94a3b8' }}
+                  style={{ background: 'none', border: 'none', color: '#93a0b8' }}
                 >
                   <i className="fas fa-times"></i>
                 </button>
@@ -272,7 +272,7 @@ export default function Navbar() {
             {searchQuery.trim() && (
               <div className="mobile-search-results">
                 {suggestions.length === 0 ? (
-                  <div style={{ padding: '12px', textAlign: 'center', color: '#64748b', fontSize: '0.85rem' }}>
+                  <div style={{ padding: '12px', textAlign: 'center', color: '#6b768d', fontSize: '0.85rem' }}>
                     No results for &quot;<b>{searchQuery}</b>&quot;
                   </div>
                 ) : (
@@ -288,8 +288,8 @@ export default function Navbar() {
                     >
                       <img src={book.image} alt={book.title} />
                       <div>
-                        <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a' }}>{book.title}</div>
-                        <div style={{ fontSize: '0.78rem', color: '#4f46e5', fontWeight: 600 }}>
+                        <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0d1526' }}>{book.title}</div>
+                        <div style={{ fontSize: '0.78rem', color: '#00776e', fontWeight: 600 }}>
                           ${book.price} &bull; {book.category}
                         </div>
                       </div>
@@ -361,8 +361,8 @@ export default function Navbar() {
                 <i className="fas fa-shopping-bag"></i>
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a' }}>My Shopping Bag</div>
-                <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0d1526' }}>My Shopping Bag</div>
+                <div style={{ fontSize: '0.78rem', color: '#6b768d' }}>
                   {totalCount > 0 ? `${totalCount} item(s) selected` : 'Cart is empty'}
                 </div>
               </div>
@@ -384,10 +384,10 @@ export default function Navbar() {
                   {(user.name || 'M')[0].toUpperCase()}
                 </div>
                 <div style={{ overflow: 'hidden' }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0f172a', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#0d1526', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
                     {user.name || 'Reader'}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.75rem', color: '#00776e', fontWeight: 700 }}>
                     <i className="fas fa-truck-fast me-1"></i> My Orders &rarr;
                   </div>
                 </div>

@@ -118,7 +118,7 @@ export default function LoginPage() {
           <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '8px' }}>
             Unlimited Stories Await
           </h3>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
+          <p style={{ color: '#93a0b8', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
             Unlock exclusive literary member perks, personalized author recommendations, and order tracking.
           </p>
         </div>

@@ -119,7 +119,7 @@ export default function CustomersPage() {
     <div>
       {toastMessage && (
         <div className="admin-toast">
-          <i className="fas fa-check-circle" style={{ color: '#34d399' }}></i>
+          <i className="fas fa-check-circle" style={{ color: '#00d3bd' }}></i>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -128,10 +128,10 @@ export default function CustomersPage() {
         <div className="panel-header">
           <div>
             <h3 className="panel-title">
-              <i className="fas fa-users text-primary" style={{ color: '#4f46e5' }}></i>
+              <i className="fas fa-users text-primary" style={{ color: '#00baa7' }}></i>
               Registered Customers ({users.length})
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
+            <p style={{ color: '#93a0b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
               Customer accounts created via the store checkout and registration system.
             </p>
           </div>
@@ -174,19 +174,19 @@ export default function CustomersPage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: '#93a0b8' }}>
             <i className="fas fa-spinner fa-spin fa-2x"></i>
           </div>
         ) : filteredUsers.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#93a0b8' }}>
             No registered users found.
           </div>
         ) : (
           <div>
             {selectedIds.length > 0 && (
               <div style={{
-                background: '#1e293b',
-                border: '1px solid #4f46e5',
+                background: '#1e2939',
+                border: '1px solid #00baa7',
                 padding: '10px 16px',
                 borderRadius: '8px',
                 marginBottom: '1rem',
@@ -196,8 +196,8 @@ export default function CustomersPage() {
                 flexWrap: 'wrap',
                 gap: '12px'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e2e8f0', fontSize: '0.9rem', fontWeight: 600 }}>
-                  <i className="fas fa-check-square" style={{ color: '#818cf8' }}></i>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e5e9f0', fontSize: '0.9rem', fontWeight: 600 }}>
+                  <i className="fas fa-check-square" style={{ color: '#46ecd5' }}></i>
                   <span>{selectedIds.length} customer{selectedIds.length > 1 ? 's' : ''} selected</span>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -225,8 +225,8 @@ export default function CustomersPage() {
                     onClick={() => setSelectedIds([])}
                     style={{
                       background: 'transparent',
-                      color: '#94a3b8',
-                      border: '1px solid #475569',
+                      color: '#93a0b8',
+                      border: '1px solid #39445c',
                       padding: '7px 12px',
                       borderRadius: '6px',
                       fontSize: '0.85rem',
@@ -248,7 +248,7 @@ export default function CustomersPage() {
                         type="checkbox"
                         checked={filteredUsers.length > 0 && selectedIds.length === filteredUsers.length}
                         onChange={handleSelectAll}
-                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#4f46e5' }}
+                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
                         title="Select All"
                       />
                     </th>
@@ -267,14 +267,14 @@ export default function CustomersPage() {
                     return (
                       <tr
                         key={userKey}
-                        style={{ background: isSelected ? 'rgba(79, 70, 229, 0.12)' : 'transparent' }}
+                        style={{ background: isSelected ? 'rgba(0, 186, 167, 0.12)' : 'transparent' }}
                       >
                         <td style={{ textAlign: 'center' }}>
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectUser(userKey)}
-                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#4f46e5' }}
+                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
                           />
                         </td>
                         <td>
@@ -283,7 +283,7 @@ export default function CustomersPage() {
                               width: '34px',
                               height: '34px',
                               borderRadius: '50%',
-                              background: '#4f46e5',
+                              background: '#00baa7',
                               color: '#ffffff',
                               display: 'flex',
                               alignItems: 'center',
@@ -298,11 +298,11 @@ export default function CustomersPage() {
                             </span>
                           </div>
                         </td>
-                        <td style={{ color: '#94a3b8' }}>{u.email}</td>
-                        <td style={{ fontFamily: 'monospace', color: '#818cf8', fontSize: '0.85rem' }}>
+                        <td style={{ color: '#93a0b8' }}>{u.email}</td>
+                        <td style={{ fontFamily: 'monospace', color: '#46ecd5', fontSize: '0.85rem' }}>
                           #{u._id?.slice(-8) || 'USR'}
                         </td>
-                        <td style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+                        <td style={{ color: '#93a0b8', fontSize: '0.85rem' }}>
                           {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Active Member'}
                         </td>
                         <td>

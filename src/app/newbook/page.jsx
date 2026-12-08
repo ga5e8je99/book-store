@@ -21,7 +21,7 @@ export default function NewReleasesPage() {
       <section className="section-wrapper">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: '#dcfce7', color: '#16a34a' }}>
+            <div className="section-title-icon" style={{ background: 'rgba(0, 186, 167, 0.16)', color: '#00776e' }}>
               <i className="fas fa-sparkles"></i>
             </div>
             New Arrivals Catalog ({books.length})

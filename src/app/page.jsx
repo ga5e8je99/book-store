@@ -71,7 +71,7 @@ export default function HomePage() {
       <section className="section-wrapper" data-aos="fade-up">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: '#ffe4e6', color: '#e11d48' }}>
+            <div className="section-title-icon" style={{ background: 'rgba(0, 186, 167, 0.12)', color: '#00776e' }}>
               <i className="fas fa-book-open"></i>
             </div>
             Novels & Fiction

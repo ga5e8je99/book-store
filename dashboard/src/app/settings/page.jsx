@@ -111,7 +111,7 @@ export default function StoreSettingsPage() {
 
   if (loading) {
     return (
-      <div style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+      <div style={{ padding: '3rem', textAlign: 'center', color: '#93a0b8' }}>
         <i className="fas fa-spinner fa-spin fa-2x"></i>
       </div>
     );
@@ -121,7 +121,7 @@ export default function StoreSettingsPage() {
     <div>
       {toastMessage && (
         <div className="admin-toast">
-          <i className="fas fa-check-circle" style={{ color: '#34d399' }}></i>
+          <i className="fas fa-check-circle" style={{ color: '#00d3bd' }}></i>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -131,10 +131,10 @@ export default function StoreSettingsPage() {
         <div className="panel-header">
           <div>
             <h3 className="panel-title">
-              <i className="fas fa-bullhorn text-primary" style={{ color: '#4f46e5' }}></i>
+              <i className="fas fa-bullhorn text-primary" style={{ color: '#00baa7' }}></i>
               Store Announcement Bar
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
+            <p style={{ color: '#93a0b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
               Control the top announcement banner displayed on the storefront home page.
             </p>
           </div>
@@ -184,10 +184,10 @@ export default function StoreSettingsPage() {
         <div className="panel-header">
           <div>
             <h3 className="panel-title">
-              <i className="fas fa-percent text-primary" style={{ color: '#059669' }}></i>
+              <i className="fas fa-percent text-primary" style={{ color: '#00baa7' }}></i>
               Discount Promo Codes
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
+            <p style={{ color: '#93a0b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
               Create and manage promotional discount coupons for checkout customers.
             </p>
           </div>
@@ -217,7 +217,7 @@ export default function StoreSettingsPage() {
             style={{ width: '130px', minWidth: 'unset' }}
           />
 
-          <button type="submit" className="btn-primary-admin" style={{ background: '#059669' }}>
+          <button type="submit" className="btn-primary-admin" style={{ background: '#00baa7' }}>
             <i className="fas fa-plus"></i> Add Coupon
           </button>
         </form>
@@ -240,10 +240,10 @@ export default function StoreSettingsPage() {
                   <td style={{ fontFamily: 'monospace', fontWeight: 800, color: '#ffffff', fontSize: '1rem' }}>
                     {promo.code}
                   </td>
-                  <td style={{ fontWeight: 800, color: '#34d399' }}>
+                  <td style={{ fontWeight: 800, color: '#00d3bd' }}>
                     {promo.discount}% OFF
                   </td>
-                  <td style={{ color: '#94a3b8' }}>
+                  <td style={{ color: '#93a0b8' }}>
                     {promo.usageCount || 0} times
                   </td>
                   <td>

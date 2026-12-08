@@ -37,7 +37,7 @@ export default function BookCard({ book }) {
           <i className="fas fa-star"></i>
           <i className="fas fa-star"></i>
           <i className="fas fa-star-half-alt"></i>
-          <span style={{ fontSize: '0.78rem', color: '#64748b', marginLeft: '4px' }}>
+          <span style={{ fontSize: '0.78rem', color: '#6b768d', marginLeft: '4px' }}>
             ({book.rating || 4.9})
           </span>
         </div>

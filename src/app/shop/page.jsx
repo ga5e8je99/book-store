@@ -33,7 +33,7 @@ export default function ShopCartPage() {
     return (
       <div className="cart-page-wrapper">
         <div style={{ textAlign: 'center', padding: '5rem 0' }}>
-          <i className="fas fa-spinner fa-spin fa-2x" style={{ color: '#4f46e5' }}></i>
+          <i className="fas fa-spinner fa-spin fa-2x" style={{ color: '#00776e' }}></i>
         </div>
       </div>
     );
@@ -48,7 +48,7 @@ export default function ShopCartPage() {
               <i className="fas fa-shopping-bag"></i>
             </div>
             <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '10px' }}>Your Cart is Empty</h2>
-            <p style={{ color: '#64748b', marginBottom: '25px' }}>
+            <p style={{ color: '#6b768d', marginBottom: '25px' }}>
               Looks like you haven&apos;t added any books to your shopping bag yet.
             </p>
             <Link
@@ -71,7 +71,7 @@ export default function ShopCartPage() {
         <div className="cart-items-column">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
             <h2 className="cart-header-title" style={{ margin: 0 }}>
-              <i className="fas fa-shopping-bag text-primary" style={{ color: '#4f46e5' }}></i>
+              <i className="fas fa-shopping-bag text-primary" style={{ color: '#00776e' }}></i>
               Shopping Bag ({totalCount})
             </h2>
             <button
@@ -138,11 +138,11 @@ export default function ShopCartPage() {
 
           <div className="summary-row">
             <span>Subtotal ({totalCount} items)</span>
-            <span style={{ fontWeight: 700, color: '#0f172a' }}>${subtotal.toFixed(2)}</span>
+            <span style={{ fontWeight: 700, color: '#0d1526' }}>${subtotal.toFixed(2)}</span>
           </div>
 
           {discountAmount > 0 && (
-            <div className="summary-row" style={{ color: '#059669' }}>
+            <div className="summary-row" style={{ color: '#00776e' }}>
               <span>Promo Discount ({discountPercent}%)</span>
               <span style={{ fontWeight: 700 }}>-${discountAmount.toFixed(2)}</span>
             </div>
@@ -152,7 +152,7 @@ export default function ShopCartPage() {
             <span>Shipping</span>
             <span>
               {shipping === 0 ? (
-                <span style={{ color: '#059669', fontWeight: 700 }}>FREE</span>
+                <span style={{ color: '#00776e', fontWeight: 700 }}>FREE</span>
               ) : (
                 `$${shipping.toFixed(2)}`
               )}
@@ -173,7 +173,7 @@ export default function ShopCartPage() {
             <div
               style={{
                 fontSize: '0.85rem',
-                color: promoMessage.success ? '#059669' : '#ef4444',
+                color: promoMessage.success ? '#00776e' : '#ef4444',
                 marginTop: '-10px',
                 marginBottom: '15px'
               }}

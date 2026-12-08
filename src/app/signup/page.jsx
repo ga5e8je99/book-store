@@ -155,7 +155,7 @@ export default function SignupPage() {
           <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '8px' }}>
             A Haven for Readers
           </h3>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
+          <p style={{ color: '#93a0b8', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
             Enjoy customized reading suggestions, seasonal discounts, and fast doorstep shipping on every release.
           </p>
         </div>
