@@ -152,17 +152,28 @@ export default function SignupPage() {
         {/* Right Visual Column */}
         <div className="auth-visual-column">
           <div className="auth-mark" aria-hidden="true">
-            <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="30" width="12" height="70" rx="1.5" fill="#00baa7" />
-              <rect x="17" y="16" width="10" height="84" rx="1.5" fill="#00776e" />
-              <rect x="32" y="40" width="13" height="60" rx="1.5" fill="rgba(0,186,167,0.45)" />
-              <rect x="50" y="8" width="11" height="92" rx="1.5" fill="rgba(0,186,167,0.22)" />
-              <rect x="66" y="26" width="10" height="74" rx="1.5" fill="#00776e" />
-              <g transform="rotate(12 92 100)">
-                <rect x="84" y="22" width="10" height="78" rx="1.5" fill="rgba(0,186,167,0.62)" />
+            <svg viewBox="0 0 150 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="26" width="22" height="74" rx="1.5" fill="#00baa7" />
+              <rect x="18" y="26" width="2" height="74" fill="rgba(255,255,255,0.35)" />
+              <rect x="4" y="56" width="14" height="2" fill="rgba(13,21,38,0.45)" />
+              <rect x="25" y="10" width="20" height="90" rx="1.5" fill="#00776e" />
+              <rect x="41" y="10" width="2" height="90" fill="rgba(255,255,255,0.28)" />
+              <rect x="29" y="40" width="12" height="2" fill="rgba(255,255,255,0.5)" />
+              <rect x="48" y="34" width="24" height="66" rx="1.5" fill="rgba(0,186,167,0.45)" />
+              <rect x="68" y="34" width="2" height="66" fill="rgba(255,255,255,0.3)" />
+              <rect x="52" y="66" width="16" height="2" fill="rgba(255,255,255,0.55)" />
+              <rect x="75" y="18" width="21" height="82" rx="1.5" fill="rgba(0,186,167,0.22)" />
+              <rect x="92" y="18" width="2" height="82" fill="rgba(255,255,255,0.25)" />
+              <rect x="124" y="12" width="22" height="88" rx="1.5" fill="#00776e" />
+              <rect x="142" y="12" width="2" height="88" fill="rgba(255,255,255,0.3)" />
+              <rect x="128" y="44" width="14" height="2" fill="rgba(255,255,255,0.5)" />
+              <g transform="rotate(16 100 100)">
+                <rect x="100" y="24" width="19" height="76" rx="1.5" fill="rgba(0,186,167,0.62)" />
+                <rect x="115" y="24" width="2" height="76" fill="rgba(255,255,255,0.32)" />
+                <rect x="104" y="52" width="11" height="2" fill="rgba(255,255,255,0.55)" />
               </g>
-              <path d="M0 108h220" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
-              <path d="M0 116h110" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
+              <path d="M0 104h150" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+              <path d="M0 110h80" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
             </svg>
           </div>
           <span className="auth-eyebrow">New account</span>
