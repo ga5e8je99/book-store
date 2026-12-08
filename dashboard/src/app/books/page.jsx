@@ -200,7 +200,7 @@ export default function BooksManagerPage() {
       {/* Toast Alert */}
       {toastMessage && (
         <div className="admin-toast">
-          <i className="fas fa-check-circle" style={{ color: '#00d3bd' }}></i>
+          <i className="fas fa-check-circle" style={{ color: 'var(--primary)' }}></i>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -210,10 +210,10 @@ export default function BooksManagerPage() {
         <div className="panel-header">
           <div>
             <h3 className="panel-title">
-              <i className="fas fa-book-open text-primary" style={{ color: '#00baa7' }}></i>
+              <i className="fas fa-book-open text-primary" style={{ color: 'var(--primary)' }}></i>
               Book Titles Inventory ({books.length})
             </h3>
-            <p style={{ color: '#93a0b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: '4px 0 0' }}>
               Add, edit, and organize all books visible to customers on the storefront.
             </p>
           </div>
@@ -243,22 +243,22 @@ export default function BooksManagerPage() {
             ))}
           </select>
 
-          <span style={{ fontSize: '0.82rem', color: '#93a0b8', marginLeft: 'auto' }}>
+          <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginLeft: 'auto' }}>
             Showing {filteredBooks.length} of {books.length} titles
           </span>
         </div>
 
         {/* Books Table */}
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             <i className="fas fa-spinner fa-spin fa-2x"></i>
           </div>
         ) : (
           <div>
             {selectedIds.length > 0 && (
               <div style={{
-                background: '#1e2939',
-                border: '1px solid #00baa7',
+                background: 'var(--border-card)',
+                border: '1px solid var(--primary)',
                 padding: '10px 16px',
                 borderRadius: '8px',
                 marginBottom: '1rem',
@@ -268,8 +268,8 @@ export default function BooksManagerPage() {
                 flexWrap: 'wrap',
                 gap: '12px'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e5e9f0', fontSize: '0.9rem', fontWeight: 600 }}>
-                  <i className="fas fa-check-square" style={{ color: '#46ecd5' }}></i>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-body)', fontSize: '0.9rem', fontWeight: 600 }}>
+                  <i className="fas fa-check-square" style={{ color: 'var(--primary)' }}></i>
                   <span>{selectedIds.length} book{selectedIds.length > 1 ? 's' : ''} selected</span>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -277,7 +277,7 @@ export default function BooksManagerPage() {
                     type="button"
                     onClick={handleDeleteSelected}
                     style={{
-                      background: '#dc2626',
+                      background: 'var(--danger)',
                       color: '#ffffff',
                       border: 'none',
                       padding: '7px 14px',
@@ -297,8 +297,8 @@ export default function BooksManagerPage() {
                     onClick={() => setSelectedIds([])}
                     style={{
                       background: 'transparent',
-                      color: '#93a0b8',
-                      border: '1px solid #39445c',
+                      color: 'var(--text-muted)',
+                      border: '1px solid var(--border-strong)',
                       padding: '7px 12px',
                       borderRadius: '6px',
                       fontSize: '0.85rem',
@@ -320,7 +320,7 @@ export default function BooksManagerPage() {
                         type="checkbox"
                         checked={filteredBooks.length > 0 && selectedIds.length === filteredBooks.length}
                         onChange={handleSelectAll}
-                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
+                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                         title="Select All"
                       />
                     </th>
@@ -338,14 +338,14 @@ export default function BooksManagerPage() {
                     return (
                       <tr
                         key={book.id}
-                        style={{ background: isSelected ? 'rgba(0, 186, 167, 0.12)' : 'transparent' }}
+                        style={{ background: isSelected ? 'rgba(57, 154, 170, 0.12)' : 'transparent' }}
                       >
                         <td style={{ textAlign: 'center' }}>
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectBook(book.id)}
-                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
+                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                           />
                         </td>
                         <td>
@@ -358,12 +358,12 @@ export default function BooksManagerPage() {
                                 height: '52px',
                                 objectFit: 'cover',
                                 borderRadius: '4px',
-                                background: '#1e2939'
+                                background: 'var(--border-card)'
                               }}
                             />
                             <div>
-                              <div style={{ fontWeight: 700, color: '#ffffff' }}>{book.title}</div>
-                              <div style={{ fontSize: '0.78rem', color: '#93a0b8' }}>
+                              <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{book.title}</div>
+                              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                                 {book.author || 'Author'}
                               </div>
                             </div>
@@ -374,11 +374,11 @@ export default function BooksManagerPage() {
                         {book.category}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 800, color: '#00d3bd' }}>
+                    <td style={{ fontWeight: 800, color: 'var(--primary)' }}>
                       ${Number(book.price).toFixed(2)}
                     </td>
                     <td>
-                      <span style={{ color: book.stock < 10 ? '#fb7185' : '#ffffff', fontWeight: 600 }}>
+                      <span style={{ color: book.stock < 10 ? 'var(--danger)' : '#ffffff', fontWeight: 600 }}>
                         {book.stock || 50} in stock
                       </span>
                     </td>
@@ -386,7 +386,7 @@ export default function BooksManagerPage() {
                       {book.badge ? (
                         <span className="badge-status badge-warning">{book.badge}</span>
                       ) : (
-                        <span style={{ color: '#6b768d', fontSize: '0.8rem' }}>None</span>
+                        <span style={{ color: 'var(--text-light)', fontSize: '0.8rem' }}>None</span>
                       )}
                     </td>
                     <td>
@@ -422,13 +422,13 @@ export default function BooksManagerPage() {
         <div className="modal-admin-overlay" onClick={() => setIsModalOpen(false)}>
           <div className="modal-admin-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                 {editingBook ? 'Edit Book Details' : 'Add New Book to Store'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: '#93a0b8', fontSize: '1.2rem', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '1.2rem', cursor: 'pointer' }}
               >
                 &times;
               </button>
@@ -541,9 +541,9 @@ export default function BooksManagerPage() {
                   style={{
                     padding: '10px 18px',
                     borderRadius: '8px',
-                    background: '#1e2939',
-                    color: '#ffffff',
-                    border: '1px solid #2b364e',
+                    background: 'var(--border-card)',
+                    color: 'var(--text-main)',
+                    border: '1px solid var(--border-strong)',
                     cursor: 'pointer'
                   }}
                 >

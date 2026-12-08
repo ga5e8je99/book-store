@@ -222,8 +222,8 @@ export default function ProfilePage() {
             <i className="fas fa-ban"></i>
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#991b1b' }}>Shipment Cancelled</div>
-            <div style={{ fontSize: '0.82rem', color: '#b91c1c' }}>
+            <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--danger)' }}>Shipment Cancelled</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--danger)' }}>
               This order was cancelled. Feel free to re-order your titles anytime.
             </div>
           </div>
@@ -366,7 +366,7 @@ export default function ProfilePage() {
          ========================================================= */}
       <section className="profile-kpi-grid">
         <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: 'rgba(0, 186, 167, 0.12)', color: '#00776e' }}>
+          <div className="kpi-icon-box" style={{ background: 'rgba(57, 154, 170, 0.12)', color: 'var(--accent-strong)' }}>
             <i className="fas fa-receipt"></i>
           </div>
           <div>
@@ -377,12 +377,12 @@ export default function ProfilePage() {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: '#fef3c7', color: '#d97706' }}>
+          <div className="kpi-icon-box" style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }}>
             <i className="fas fa-truck-fast"></i>
           </div>
           <div>
             <div className="kpi-label">ACTIVE DELIVERIES</div>
-            <div className="kpi-number" style={{ color: activeOrders.length > 0 ? '#d97706' : '#0d1526' }}>
+            <div className="kpi-number" style={{ color: activeOrders.length > 0 ? 'var(--warning)' : 'var(--text-main)' }}>
               {activeOrders.length}
             </div>
             <div className="kpi-desc">
@@ -392,12 +392,12 @@ export default function ProfilePage() {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: 'rgba(0, 186, 167, 0.16)', color: '#00776e' }}>
+          <div className="kpi-icon-box" style={{ background: 'rgba(57, 154, 170, 0.16)', color: 'var(--accent-strong)' }}>
             <i className="fas fa-wallet"></i>
           </div>
           <div>
             <div className="kpi-label">TOTAL INVESTMENT</div>
-            <div className="kpi-number" style={{ color: '#00776e' }}>
+            <div className="kpi-number" style={{ color: 'var(--accent-strong)' }}>
               ${totalSpent.toFixed(2)}
             </div>
             <div className="kpi-desc">Saved with free doorstep shipping</div>
@@ -405,7 +405,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: 'rgba(0, 186, 167, 0.18)', color: '#0b4f4a' }}>
+          <div className="kpi-icon-box" style={{ background: 'rgba(57, 154, 170, 0.18)', color: 'var(--accent-deep)' }}>
             <i className="fas fa-book-bookmark"></i>
           </div>
           <div>
@@ -438,7 +438,7 @@ export default function ProfilePage() {
                 className={`filter-chip-btn ${activeFilter === 'active' ? 'active' : ''}`}
                 onClick={() => setActiveFilter('active')}
               >
-                <i className="fas fa-truck-fast me-1" style={{ color: activeFilter === 'active' ? '#ffffff' : '#d97706' }}></i>
+                <i className="fas fa-truck-fast me-1" style={{ color: activeFilter === 'active' ? '#ffffff' : 'var(--warning)' }}></i>
                 In Transit ({activeOrders.length})
               </button>
 
@@ -447,7 +447,7 @@ export default function ProfilePage() {
                 className={`filter-chip-btn ${activeFilter === 'delivered' ? 'active' : ''}`}
                 onClick={() => setActiveFilter('delivered')}
               >
-                <i className="fas fa-circle-check me-1" style={{ color: activeFilter === 'delivered' ? '#ffffff' : '#00776e' }}></i>
+                <i className="fas fa-circle-check me-1" style={{ color: activeFilter === 'delivered' ? '#ffffff' : 'var(--accent-strong)' }}></i>
                 Delivered ({orders.filter((o) => (o.status || '').toLowerCase() === 'delivered').length})
               </button>
 
@@ -479,7 +479,7 @@ export default function ProfilePage() {
           {/* Loading Indicator */}
           {loadingOrders ? (
             <div className="orders-loading-state">
-              <i className="fas fa-spinner fa-spin fa-2x" style={{ color: '#00776e' }}></i>
+              <i className="fas fa-spinner fa-spin fa-2x" style={{ color: 'var(--accent-strong)' }}></i>
               <p>Fetching your shipment telemetry...</p>
             </div>
           ) : filteredOrders.length === 0 ? (
@@ -616,7 +616,7 @@ export default function ProfilePage() {
                           <div className="notice-text">
                             Our delivery courier will call{' '}
                             <b>{order.phone || 'your phone number'}</b> prior to arrival. Please ensure{' '}
-                            <b style={{ color: '#00776e' }}>${Number(order.amount).toFixed(2)}</b> in exact cash is ready upon handover.
+                            <b style={{ color: 'var(--accent-strong)' }}>${Number(order.amount).toFixed(2)}</b> in exact cash is ready upon handover.
                           </div>
                         </div>
                       </div>
@@ -731,7 +731,7 @@ export default function ProfilePage() {
           {/* Widget 1: VIP Reading Club & Coupon */}
           <div className="sidebar-widget-card loyalty-widget">
             <div className="widget-header">
-              <div className="widget-icon" style={{ background: '#fef3c7', color: '#b45309' }}>
+              <div className="widget-icon" style={{ background: 'var(--warning-bg)', color: 'var(--warning-strong)' }}>
                 <i className="fas fa-gem"></i>
               </div>
               <div>
@@ -784,7 +784,7 @@ export default function ProfilePage() {
           {/* Widget 2: Default Shipping Destination */}
           <div className="sidebar-widget-card">
             <div className="widget-header">
-              <div className="widget-icon" style={{ background: 'rgba(0, 186, 167, 0.12)', color: '#00776e' }}>
+              <div className="widget-icon" style={{ background: 'rgba(57, 154, 170, 0.12)', color: 'var(--accent-strong)' }}>
                 <i className="fas fa-location-dot"></i>
               </div>
               <div>
@@ -820,7 +820,7 @@ export default function ProfilePage() {
           {/* Widget 3: Quick Package Tracker (Lookup any Order ID) */}
           <div className="sidebar-widget-card">
             <div className="widget-header">
-              <div className="widget-icon" style={{ background: 'rgba(0, 186, 167, 0.10)', color: '#00776e' }}>
+              <div className="widget-icon" style={{ background: 'rgba(57, 154, 170, 0.10)', color: 'var(--accent-strong)' }}>
                 <i className="fas fa-barcode"></i>
               </div>
               <div>
@@ -858,7 +858,7 @@ export default function ProfilePage() {
                   <span className="popup-id">#{quickTrackResult.orderId || quickTrackResult._id?.slice(-8)}</span>
                   <span className="popup-status">{quickTrackResult.status || 'Processing'}</span>
                 </div>
-                <div style={{ fontSize: '0.82rem', color: '#6b768d', marginTop: '4px' }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   Total: <b>${Number(quickTrackResult.amount).toFixed(2)}</b> &bull; {quickTrackResult.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Card'}
                 </div>
                 <button
@@ -877,7 +877,7 @@ export default function ProfilePage() {
           {/* Widget 4: Courier Support Helpline */}
           <div className="sidebar-widget-card support-widget">
             <div className="widget-header">
-              <div className="widget-icon" style={{ background: 'rgba(0, 186, 167, 0.10)', color: '#00776e' }}>
+              <div className="widget-icon" style={{ background: 'rgba(57, 154, 170, 0.10)', color: 'var(--accent-strong)' }}>
                 <i className="fas fa-headset"></i>
               </div>
               <div>
@@ -886,7 +886,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <p style={{ fontSize: '0.86rem', color: '#6b768d', lineHeight: '1.5', margin: '8px 0 14px' }}>
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: '1.5', margin: '8px 0 14px' }}>
               Have questions about your Cash on Delivery package or courier arrival time? Our concierge team is available 24/7.
             </p>
 
@@ -1009,10 +1009,10 @@ export default function ProfilePage() {
                   <i className="fas fa-book-open"></i>
                 </div>
                 <div>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 900, color: '#0d1526' }}>
-                    Book<span style={{ color: '#00776e' }}>Store</span>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 900, color: 'var(--text-main)' }}>
+                    Book<span style={{ color: 'var(--accent-strong)' }}>Store</span>
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#6b768d' }}>Official Order Receipt</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Official Order Receipt</div>
                 </div>
               </div>
 
@@ -1027,22 +1027,22 @@ export default function ProfilePage() {
 
             <div className="invoice-meta-banner">
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#6b768d', fontWeight: 700 }}>ORDER REFERENCE</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#00776e', fontFamily: 'monospace' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>ORDER REFERENCE</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 900, color: 'var(--accent-strong)', fontFamily: 'monospace' }}>
                   #{invoiceOrder.orderId || invoiceOrder._id?.slice(-8)}
                 </div>
               </div>
 
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#6b768d', fontWeight: 700 }}>ORDER DATE</div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#0d1526' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>ORDER DATE</div>
+                <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-main)' }}>
                   {invoiceOrder.createdAt ? new Date(invoiceOrder.createdAt).toLocaleDateString() : 'Recent'}
                 </div>
               </div>
 
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#6b768d', fontWeight: 700 }}>PAYMENT METHOD</div>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: invoiceOrder.paymentMethod === 'cod' ? '#00776e' : '#0d1526' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>PAYMENT METHOD</div>
+                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: invoiceOrder.paymentMethod === 'cod' ? 'var(--accent-strong)' : 'var(--text-main)' }}>
                   {invoiceOrder.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Credit Card (Paid)'}
                 </div>
               </div>
@@ -1050,15 +1050,15 @@ export default function ProfilePage() {
 
             <div className="invoice-billing-info">
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#6b768d', marginBottom: '4px' }}>BILLED TO:</div>
-                <div style={{ fontWeight: 800, color: '#0d1526' }}>{invoiceOrder.customerName || invoiceOrder.cardName}</div>
-                <div style={{ fontSize: '0.85rem', color: '#6b768d' }}>{invoiceOrder.phone}</div>
-                <div style={{ fontSize: '0.85rem', color: '#6b768d' }}>{invoiceOrder.customerEmail}</div>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '4px' }}>BILLED TO:</div>
+                <div style={{ fontWeight: 800, color: 'var(--text-main)' }}>{invoiceOrder.customerName || invoiceOrder.cardName}</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{invoiceOrder.phone}</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{invoiceOrder.customerEmail}</div>
               </div>
 
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#6b768d', marginBottom: '4px' }}>DELIVER TO:</div>
-                <div style={{ fontSize: '0.85rem', color: '#2b364e', maxWidth: '240px' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '4px' }}>DELIVER TO:</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--ink-line)', maxWidth: '240px' }}>
                   {invoiceOrder.shippingAddress?.address || invoiceOrder.address}
                   {invoiceOrder.shippingAddress?.city ? `, ${invoiceOrder.shippingAddress.city}` : ''}
                 </div>
@@ -1079,8 +1079,8 @@ export default function ProfilePage() {
                   {(invoiceOrder.items || []).map((it, idx) => (
                     <tr key={idx}>
                       <td>
-                        <div style={{ fontWeight: 700, color: '#0d1526' }}>{it.title}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#6b768d' }}>{it.category || 'Curated Book'}</div>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{it.title}</div>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{it.category || 'Curated Book'}</div>
                       </td>
                       <td style={{ textAlign: 'center', fontWeight: 700 }}>{it.quantity || 1}</td>
                       <td style={{ textAlign: 'right' }}>${Number(it.price).toFixed(2)}</td>
@@ -1100,7 +1100,7 @@ export default function ProfilePage() {
               </div>
               <div className="totals-row">
                 <span>Doorstep Courier Shipping</span>
-                <span style={{ color: '#00776e', fontWeight: 700 }}>FREE</span>
+                <span style={{ color: 'var(--accent-strong)', fontWeight: 700 }}>FREE</span>
               </div>
               <div className="totals-row grand-total">
                 <span>Total Amount Due</span>

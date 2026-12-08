@@ -153,7 +153,7 @@ export default function OrdersSalesPage() {
     <div>
       {toastMessage && (
         <div className="admin-toast">
-          <i className="fas fa-check-circle" style={{ color: '#00d3bd' }}></i>
+          <i className="fas fa-check-circle" style={{ color: 'var(--primary)' }}></i>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -162,26 +162,26 @@ export default function OrdersSalesPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.2rem', marginBottom: '2rem' }}>
         <div className="stat-card" style={{ padding: '1.2rem' }}>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#93a0b8', fontWeight: 600 }}>TOTAL ORDERS</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff' }}>{orders.length}</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL ORDERS</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)' }}>{orders.length}</div>
           </div>
-          <i className="fas fa-shopping-bag fa-2x" style={{ color: '#46ecd5', opacity: 0.5 }}></i>
+          <i className="fas fa-shopping-bag fa-2x" style={{ color: 'var(--primary)', opacity: 0.5 }}></i>
         </div>
 
         <div className="stat-card" style={{ padding: '1.2rem' }}>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#93a0b8', fontWeight: 600 }}>TOTAL REVENUE</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#00d3bd' }}>${totalRevenue.toFixed(2)}</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL REVENUE</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary)' }}>${totalRevenue.toFixed(2)}</div>
           </div>
-          <i className="fas fa-dollar-sign fa-2x" style={{ color: '#00d3bd', opacity: 0.5 }}></i>
+          <i className="fas fa-dollar-sign fa-2x" style={{ color: 'var(--primary)', opacity: 0.5 }}></i>
         </div>
 
         <div className="stat-card" style={{ padding: '1.2rem' }}>
           <div>
-            <div style={{ fontSize: '0.8rem', color: '#93a0b8', fontWeight: 600 }}>AVG. ORDER VALUE</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#fbbf24' }}>${avgOrder.toFixed(2)}</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>AVG. ORDER VALUE</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--warning-accent)' }}>${avgOrder.toFixed(2)}</div>
           </div>
-          <i className="fas fa-chart-line fa-2x" style={{ color: '#fbbf24', opacity: 0.5 }}></i>
+          <i className="fas fa-chart-line fa-2x" style={{ color: 'var(--warning-accent)', opacity: 0.5 }}></i>
         </div>
       </div>
 
@@ -189,7 +189,7 @@ export default function OrdersSalesPage() {
       <div className="panel-card">
         <div className="panel-header">
           <h3 className="panel-title">
-            <i className="fas fa-clipboard-list text-primary" style={{ color: '#00baa7' }}></i>
+            <i className="fas fa-clipboard-list text-primary" style={{ color: 'var(--primary)' }}></i>
             Customer Orders Log
           </h3>
 
@@ -198,7 +198,7 @@ export default function OrdersSalesPage() {
               type="button"
               onClick={handleClearTestOrders}
               style={{
-                background: '#dc2626',
+                background: 'var(--danger)',
                 color: '#ffffff',
                 border: 'none',
                 padding: '8px 14px',
@@ -246,19 +246,19 @@ export default function OrdersSalesPage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             <i className="fas fa-spinner fa-spin fa-2x"></i>
           </div>
         ) : filteredOrders.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             No orders match your filter criteria.
           </div>
         ) : (
           <div>
             {selectedIds.length > 0 && (
               <div style={{
-                background: '#1e2939',
-                border: '1px solid #00baa7',
+                background: 'var(--border-card)',
+                border: '1px solid var(--primary)',
                 padding: '10px 16px',
                 borderRadius: '8px',
                 marginBottom: '1rem',
@@ -268,8 +268,8 @@ export default function OrdersSalesPage() {
                 flexWrap: 'wrap',
                 gap: '12px'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e5e9f0', fontSize: '0.9rem', fontWeight: 600 }}>
-                  <i className="fas fa-check-square" style={{ color: '#46ecd5' }}></i>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-body)', fontSize: '0.9rem', fontWeight: 600 }}>
+                  <i className="fas fa-check-square" style={{ color: 'var(--primary)' }}></i>
                   <span>{selectedIds.length} order{selectedIds.length > 1 ? 's' : ''} selected</span>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -277,7 +277,7 @@ export default function OrdersSalesPage() {
                     type="button"
                     onClick={handleDeleteSelected}
                     style={{
-                      background: '#dc2626',
+                      background: 'var(--danger)',
                       color: '#ffffff',
                       border: 'none',
                       padding: '7px 14px',
@@ -297,8 +297,8 @@ export default function OrdersSalesPage() {
                     onClick={() => setSelectedIds([])}
                     style={{
                       background: 'transparent',
-                      color: '#93a0b8',
-                      border: '1px solid #39445c',
+                      color: 'var(--text-muted)',
+                      border: '1px solid var(--border-strong)',
                       padding: '7px 12px',
                       borderRadius: '6px',
                       fontSize: '0.85rem',
@@ -320,7 +320,7 @@ export default function OrdersSalesPage() {
                         type="checkbox"
                         checked={filteredOrders.length > 0 && selectedIds.length === filteredOrders.length}
                         onChange={handleSelectAll}
-                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
+                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                         title="Select All"
                       />
                     </th>
@@ -342,30 +342,30 @@ export default function OrdersSalesPage() {
                     return (
                       <tr
                         key={ordKey}
-                        style={{ background: isSelected ? 'rgba(0, 186, 167, 0.12)' : 'transparent' }}
+                        style={{ background: isSelected ? 'rgba(57, 154, 170, 0.12)' : 'transparent' }}
                       >
                         <td style={{ textAlign: 'center' }}>
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectOrder(ordKey)}
-                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
+                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                           />
                         </td>
-                        <td style={{ fontFamily: 'monospace', fontWeight: 800, color: '#46ecd5' }}>
+                        <td style={{ fontFamily: 'monospace', fontWeight: 800, color: 'var(--primary)' }}>
                           {ord.orderId ? `#${ord.orderId}` : `#${ord._id?.slice(-8) || 'ORD'}`}
                         </td>
                       <td>
-                        <div style={{ fontWeight: 700, color: '#ffffff' }}>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                           {ord.customerName || ord.cardName || 'Valued Customer'}
                         </div>
                         {ord.phone && (
-                          <div style={{ fontSize: '0.75rem', color: '#93a0b8' }}>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                             <i className="fas fa-phone-alt me-1"></i> {ord.phone}
                           </div>
                         )}
                         {(ord.shippingAddress?.address || ord.address) && (
-                          <div style={{ fontSize: '0.72rem', color: '#93a0b8', maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             <i className="fas fa-map-marker-alt me-1"></i> {ord.shippingAddress?.address || ord.address}
                           </div>
                         )}
@@ -375,10 +375,10 @@ export default function OrdersSalesPage() {
                           {isCod ? 'Cash on Delivery (COD)' : (ord.paymentMethod || 'Credit Card')}
                         </span>
                       </td>
-                      <td style={{ color: '#93a0b8', fontSize: '0.85rem' }}>
+                      <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                         {isCod ? 'Cash Payment to Courier' : (ord.cardNumber || 'Standard')}
                       </td>
-                      <td style={{ fontWeight: 800, color: '#00d3bd', fontSize: '1rem' }}>
+                      <td style={{ fontWeight: 800, color: 'var(--primary)', fontSize: '1rem' }}>
                         ${Number(ord.amount).toFixed(2)}
                       </td>
                       <td>
@@ -399,9 +399,9 @@ export default function OrdersSalesPage() {
                           value={ord.status || 'processing'}
                           onChange={(e) => handleStatusChange(ord._id || ord.id || ord.orderId, e.target.value)}
                           style={{
-                            background: '#1e2939',
-                            border: '1px solid #2b364e',
-                            color: '#ffffff',
+                            background: 'var(--border-card)',
+                            border: '1px solid var(--border-strong)',
+                            color: 'var(--text-main)',
                             padding: '6px 10px',
                             borderRadius: '6px',
                             fontSize: '0.82rem',
@@ -421,8 +421,8 @@ export default function OrdersSalesPage() {
                           title="Delete this order permanently"
                           style={{
                             background: 'transparent',
-                            border: '1px solid #ef4444',
-                            color: '#ef4444',
+                            border: '1px solid var(--danger)',
+                            color: 'var(--danger)',
                             borderRadius: '6px',
                             padding: '5px 10px',
                             cursor: 'pointer',

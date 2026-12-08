@@ -21,7 +21,7 @@ export default function StoryPage() {
       <section className="section-wrapper">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: 'rgba(0, 186, 167, 0.12)', color: '#00776e' }}>
+            <div className="section-title-icon" style={{ background: 'rgba(57, 154, 170, 0.12)', color: 'var(--accent-strong)' }}>
               <i className="fas fa-book-open"></i>
             </div>
             Featured Novels Catalog ({books.length})

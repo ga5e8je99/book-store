@@ -68,9 +68,9 @@ export default function SignupPage() {
 
           {error && (
             <div style={{
-              background: '#fee2e2',
-              color: '#b91c1c',
-              border: '1px solid #f87171',
+              background: 'var(--danger-bg)',
+              color: 'var(--danger)',
+              border: '1px solid var(--danger-line)',
               padding: '10px 14px',
               borderRadius: '8px',
               marginBottom: '18px',
@@ -153,34 +153,34 @@ export default function SignupPage() {
         <div className="auth-visual-column">
           <div className="auth-mark" aria-hidden="true">
             <svg viewBox="0 0 150 108" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="26" width="22" height="74" rx="1.5" fill="#00baa7" />
+              <rect x="0" y="26" width="22" height="74" rx="1.5" fill="var(--accent)" />
               <rect x="18" y="26" width="2" height="74" fill="rgba(255,255,255,0.35)" />
-              <rect x="4" y="56" width="14" height="2" fill="rgba(13,21,38,0.45)" />
-              <rect x="25" y="10" width="20" height="90" rx="1.5" fill="#00776e" />
+              <rect x="4" y="56" width="14" height="2" fill="rgba(21, 51, 82,0.45)" />
+              <rect x="25" y="10" width="20" height="90" rx="1.5" fill="rgba(255, 251, 243, 0.92)" />
               <rect x="41" y="10" width="2" height="90" fill="rgba(255,255,255,0.28)" />
-              <rect x="29" y="40" width="12" height="2" fill="rgba(255,255,255,0.5)" />
-              <rect x="48" y="34" width="24" height="66" rx="1.5" fill="rgba(0,186,167,0.45)" />
+              <rect x="29" y="40" width="12" height="2" fill="rgba(21,51,82,0.45)" />
+              <rect x="48" y="34" width="24" height="66" rx="1.5" fill="rgba(57, 154, 170,0.45)" />
               <rect x="68" y="34" width="2" height="66" fill="rgba(255,255,255,0.3)" />
               <rect x="52" y="66" width="16" height="2" fill="rgba(255,255,255,0.55)" />
-              <rect x="75" y="18" width="21" height="82" rx="1.5" fill="rgba(0,186,167,0.22)" />
+              <rect x="75" y="18" width="21" height="82" rx="1.5" fill="rgba(57, 154, 170,0.22)" />
               <rect x="92" y="18" width="2" height="82" fill="rgba(255,255,255,0.25)" />
-              <rect x="124" y="12" width="22" height="88" rx="1.5" fill="#00776e" />
+              <rect x="124" y="12" width="22" height="88" rx="1.5" fill="var(--accent-cyan)" />
               <rect x="142" y="12" width="2" height="88" fill="rgba(255,255,255,0.3)" />
-              <rect x="128" y="44" width="14" height="2" fill="rgba(255,255,255,0.5)" />
+              <rect x="128" y="44" width="14" height="2" fill="rgba(21,51,82,0.5)" />
               <g transform="rotate(16 100 100)">
-                <rect x="100" y="24" width="19" height="76" rx="1.5" fill="rgba(0,186,167,0.62)" />
+                <rect x="100" y="24" width="19" height="76" rx="1.5" fill="rgba(57, 154, 170,0.62)" />
                 <rect x="115" y="24" width="2" height="76" fill="rgba(255,255,255,0.32)" />
                 <rect x="104" y="52" width="11" height="2" fill="rgba(255,255,255,0.55)" />
               </g>
               <path d="M0 100.5h150" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
-              <path d="M0 106.5h80" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
+              <path d="M0 106.5h80" stroke="rgba(57, 154, 170,0.6)" strokeWidth="1" />
             </svg>
           </div>
           <span className="auth-eyebrow">New account</span>
           <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '8px' }}>
             A Haven for Readers
           </h3>
-          <p style={{ color: '#93a0b8', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
+          <p style={{ color: 'var(--on-dark-muted)', fontSize: '0.9rem', maxWidth: '280px', margin: 0 }}>
             Enjoy customized reading suggestions, seasonal discounts, and fast doorstep shipping on every release.
           </p>
           <div className="auth-meta">

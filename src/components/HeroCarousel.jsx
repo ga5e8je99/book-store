@@ -66,7 +66,7 @@ export default function HeroCarousel() {
             <h2 style={{ color: '#ffffff', fontWeight: 900, fontSize: '1.9rem', marginBottom: '6px' }}>
               {slide.title}
             </h2>
-            <p style={{ color: '#e5e9f0', fontSize: '0.95rem', margin: 0 }}>
+            <p style={{ color: 'var(--on-dark-muted)', fontSize: '0.95rem', margin: 0 }}>
               {slide.description}
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function HeroCarousel() {
               padding: '10px 22px',
               borderRadius: '9999px',
               background: '#ffffff',
-              color: '#0d1526',
+              color: 'var(--text-main)',
               fontWeight: 700,
               fontSize: '0.92rem',
               display: 'inline-block',

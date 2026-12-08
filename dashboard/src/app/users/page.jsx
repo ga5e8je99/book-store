@@ -119,7 +119,7 @@ export default function CustomersPage() {
     <div>
       {toastMessage && (
         <div className="admin-toast">
-          <i className="fas fa-check-circle" style={{ color: '#00d3bd' }}></i>
+          <i className="fas fa-check-circle" style={{ color: 'var(--primary)' }}></i>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -128,10 +128,10 @@ export default function CustomersPage() {
         <div className="panel-header">
           <div>
             <h3 className="panel-title">
-              <i className="fas fa-users text-primary" style={{ color: '#00baa7' }}></i>
+              <i className="fas fa-users text-primary" style={{ color: 'var(--primary)' }}></i>
               Registered Customers ({users.length})
             </h3>
-            <p style={{ color: '#93a0b8', fontSize: '0.85rem', margin: '4px 0 0' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: '4px 0 0' }}>
               Customer accounts created via the store checkout and registration system.
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function CustomersPage() {
               type="button"
               onClick={handleClearTestUsers}
               style={{
-                background: '#dc2626',
+                background: 'var(--danger)',
                 color: '#ffffff',
                 border: 'none',
                 padding: '8px 14px',
@@ -174,19 +174,19 @@ export default function CustomersPage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             <i className="fas fa-spinner fa-spin fa-2x"></i>
           </div>
         ) : filteredUsers.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             No registered users found.
           </div>
         ) : (
           <div>
             {selectedIds.length > 0 && (
               <div style={{
-                background: '#1e2939',
-                border: '1px solid #00baa7',
+                background: 'var(--border-card)',
+                border: '1px solid var(--primary)',
                 padding: '10px 16px',
                 borderRadius: '8px',
                 marginBottom: '1rem',
@@ -196,8 +196,8 @@ export default function CustomersPage() {
                 flexWrap: 'wrap',
                 gap: '12px'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#e5e9f0', fontSize: '0.9rem', fontWeight: 600 }}>
-                  <i className="fas fa-check-square" style={{ color: '#46ecd5' }}></i>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-body)', fontSize: '0.9rem', fontWeight: 600 }}>
+                  <i className="fas fa-check-square" style={{ color: 'var(--primary)' }}></i>
                   <span>{selectedIds.length} customer{selectedIds.length > 1 ? 's' : ''} selected</span>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -205,7 +205,7 @@ export default function CustomersPage() {
                     type="button"
                     onClick={handleDeleteSelected}
                     style={{
-                      background: '#dc2626',
+                      background: 'var(--danger)',
                       color: '#ffffff',
                       border: 'none',
                       padding: '7px 14px',
@@ -225,8 +225,8 @@ export default function CustomersPage() {
                     onClick={() => setSelectedIds([])}
                     style={{
                       background: 'transparent',
-                      color: '#93a0b8',
-                      border: '1px solid #39445c',
+                      color: 'var(--text-muted)',
+                      border: '1px solid var(--border-strong)',
                       padding: '7px 12px',
                       borderRadius: '6px',
                       fontSize: '0.85rem',
@@ -248,7 +248,7 @@ export default function CustomersPage() {
                         type="checkbox"
                         checked={filteredUsers.length > 0 && selectedIds.length === filteredUsers.length}
                         onChange={handleSelectAll}
-                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
+                        style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                         title="Select All"
                       />
                     </th>
@@ -267,14 +267,14 @@ export default function CustomersPage() {
                     return (
                       <tr
                         key={userKey}
-                        style={{ background: isSelected ? 'rgba(0, 186, 167, 0.12)' : 'transparent' }}
+                        style={{ background: isSelected ? 'rgba(57, 154, 170, 0.12)' : 'transparent' }}
                       >
                         <td style={{ textAlign: 'center' }}>
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectUser(userKey)}
-                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: '#00baa7' }}
+                            style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                           />
                         </td>
                         <td>
@@ -283,7 +283,7 @@ export default function CustomersPage() {
                               width: '34px',
                               height: '34px',
                               borderRadius: '50%',
-                              background: '#00baa7',
+                              background: 'var(--primary-solid)',
                               color: '#ffffff',
                               display: 'flex',
                               alignItems: 'center',
@@ -293,16 +293,16 @@ export default function CustomersPage() {
                             }}>
                               {(u.name || 'M')[0].toUpperCase()}
                             </div>
-                            <span style={{ fontWeight: 700, color: '#ffffff' }}>
+                            <span style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                               {u.name || 'Member'}
                             </span>
                           </div>
                         </td>
-                        <td style={{ color: '#93a0b8' }}>{u.email}</td>
-                        <td style={{ fontFamily: 'monospace', color: '#46ecd5', fontSize: '0.85rem' }}>
+                        <td style={{ color: 'var(--text-muted)' }}>{u.email}</td>
+                        <td style={{ fontFamily: 'monospace', color: 'var(--primary)', fontSize: '0.85rem' }}>
                           #{u._id?.slice(-8) || 'USR'}
                         </td>
-                        <td style={{ color: '#93a0b8', fontSize: '0.85rem' }}>
+                        <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                           {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Active Member'}
                         </td>
                         <td>
@@ -317,8 +317,8 @@ export default function CustomersPage() {
                             title="Delete user account"
                             style={{
                               background: 'transparent',
-                              border: '1px solid #ef4444',
-                              color: '#ef4444',
+                              border: '1px solid var(--danger)',
+                              color: 'var(--danger)',
                               borderRadius: '6px',
                               padding: '5px 10px',
                               cursor: 'pointer',

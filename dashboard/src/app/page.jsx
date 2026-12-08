@@ -77,7 +77,7 @@ export default function DashboardOverviewPage() {
   return (
     <div>
       {loadError && (
-        <div className="panel-card" style={{ color: '#f87171', fontWeight: 700 }}>{loadError}. Figures below are not available.</div>
+        <div className="panel-card" style={{ color: 'var(--danger)', fontWeight: 700 }}>{loadError}. Figures below are not available.</div>
       )}
       {/* KPI Stat Cards Grid */}
       <div className="stat-cards-grid">
@@ -141,7 +141,7 @@ export default function DashboardOverviewPage() {
       <div className="panel-card">
         <div className="panel-header">
           <h3 className="panel-title">
-            <i className="fas fa-receipt text-primary" style={{ color: '#00baa7' }}></i>
+            <i className="fas fa-receipt text-primary" style={{ color: 'var(--primary)' }}></i>
             Recent Store Orders
           </h3>
           <Link href="/orders" className="btn-primary-admin" style={{ textDecoration: 'none' }}>
@@ -150,11 +150,11 @@ export default function DashboardOverviewPage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             <i className="fas fa-spinner fa-spin fa-2x"></i>
           </div>
         ) : recentOrders.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#93a0b8' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             No recent orders recorded yet.
           </div>
         ) : (
@@ -173,12 +173,12 @@ export default function DashboardOverviewPage() {
               <tbody>
                 {recentOrders.map((ord) => (
                   <tr key={ord._id || ord.id}>
-                    <td style={{ fontFamily: 'monospace', fontWeight: 700, color: '#46ecd5' }}>
+                    <td style={{ fontFamily: 'monospace', fontWeight: 700, color: 'var(--primary)' }}>
                       #{ord._id?.slice(-6) || 'ORD'}
                     </td>
                     <td style={{ fontWeight: 600 }}>{ord.cardName || 'Customer'}</td>
-                    <td style={{ color: '#93a0b8', fontSize: '0.85rem' }}>{ord.cardNumber}</td>
-                    <td style={{ fontWeight: 800, color: '#00d3bd' }}>${Number(ord.amount).toFixed(2)}</td>
+                    <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{ord.cardNumber}</td>
+                    <td style={{ fontWeight: 800, color: 'var(--primary)' }}>${Number(ord.amount).toFixed(2)}</td>
                     <td>
                       <span className={`badge-status ${ord.status === 'success' || ord.status === 'completed' ? 'badge-success' : 'badge-warning'}`}>
                         {ord.status || 'success'}
@@ -189,9 +189,9 @@ export default function DashboardOverviewPage() {
                         value={ord.status || 'success'}
                         onChange={(e) => handleStatusChange(ord._id, e.target.value)}
                         style={{
-                          background: '#1e2939',
-                          border: '1px solid #2b364e',
-                          color: '#ffffff',
+                          background: 'var(--border-card)',
+                          border: '1px solid var(--border-strong)',
+                          color: 'var(--text-main)',
                           padding: '4px 8px',
                           borderRadius: '6px',
                           fontSize: '0.8rem',
@@ -217,10 +217,10 @@ export default function DashboardOverviewPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
         <div className="panel-card" style={{ marginBottom: 0 }}>
           <h4 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '12px' }}>
-            <i className="fas fa-plus-circle me-2" style={{ color: '#00baa7', marginRight: '8px' }}></i>
+            <i className="fas fa-plus-circle me-2" style={{ color: 'var(--primary)', marginRight: '8px' }}></i>
             Quick Add Book
           </h4>
-          <p style={{ fontSize: '0.85rem', color: '#93a0b8', marginBottom: '16px' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
             Add a new title, price, and category directly to the customer catalog.
           </p>
           <Link href="/books" className="btn-primary-admin" style={{ display: 'inline-flex' }}>
@@ -230,13 +230,13 @@ export default function DashboardOverviewPage() {
 
         <div className="panel-card" style={{ marginBottom: 0 }}>
           <h4 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '12px' }}>
-            <i className="fas fa-tags me-2" style={{ color: '#00baa7', marginRight: '8px' }}></i>
+            <i className="fas fa-tags me-2" style={{ color: 'var(--primary)', marginRight: '8px' }}></i>
             Promotions &amp; Codes
           </h4>
-          <p style={{ fontSize: '0.85rem', color: '#93a0b8', marginBottom: '16px' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
             Manage discount codes (e.g. BOOK20) and update the main store announcement.
           </p>
-          <Link href="/settings" className="btn-primary-admin" style={{ background: '#00baa7' }}>
+          <Link href="/settings" className="btn-primary-admin" style={{ background: 'var(--primary-solid)' }}>
             Manage Promos
           </Link>
         </div>

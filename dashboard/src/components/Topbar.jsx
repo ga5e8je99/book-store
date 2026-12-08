@@ -41,7 +41,7 @@ export default function Topbar() {
     <header className="dashboard-topbar">
       <div className="topbar-title-area">
         <h2>
-          <i className={`fas ${current.icon}`} style={{ color: '#00baa7' }}></i>
+          <i className={`fas ${current.icon}`} style={{ color: 'var(--primary)' }}></i>
           {current.title}
         </h2>
       </div>
@@ -51,7 +51,7 @@ export default function Topbar() {
         <div className="live-indicator">
           <span
             className={apiState === 'ok' ? 'pulse-dot-green' : undefined}
-            style={apiState === 'ok' ? undefined : { width: 8, height: 8, borderRadius: '50%', display: 'inline-block', background: apiState === 'down' ? '#ef4444' : '#93a0b8' }}
+            style={apiState === 'ok' ? undefined : { width: 8, height: 8, borderRadius: '50%', display: 'inline-block', background: apiState === 'down' ? 'var(--danger)' : 'var(--text-muted)' }}
           ></span>
           <span>{apiState === 'ok' ? 'Store API connected' : apiState === 'down' ? 'Store API unreachable' : 'Checking store API...'}</span>
         </div>
@@ -60,8 +60,8 @@ export default function Topbar() {
         <div className="admin-avatar-box">
           <div className="admin-avatar">A</div>
           <div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#ffffff' }}>Admin</div>
-            <div style={{ fontSize: '0.72rem', color: '#93a0b8' }}>Dashboard</div>
+            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-main)' }}>Admin</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Dashboard</div>
           </div>
         </div>
       </div>

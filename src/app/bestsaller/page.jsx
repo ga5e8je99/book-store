@@ -21,7 +21,7 @@ export default function BestSellerPage() {
       <section className="section-wrapper">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: '#fef3c7', color: '#d97706' }}>
+            <div className="section-title-icon" style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }}>
               <i className="fas fa-fire"></i>
             </div>
             Bestselling Collection ({books.length})

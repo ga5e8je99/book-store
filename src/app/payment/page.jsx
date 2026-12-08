@@ -69,7 +69,7 @@ export default function PaymentPage() {
     if (clean.startsWith('4')) return { name: 'VISA', icon: 'fa-cc-visa', color: '#1a1f71' };
     if (/^(5[1-5]|2[2-7])/.test(clean)) return { name: 'Mastercard', icon: 'fa-cc-mastercard', color: '#eb001b' };
     if (/^3[47]/.test(clean)) return { name: 'Amex', icon: 'fa-cc-amex', color: '#006fcf' };
-    return { name: 'Card', icon: 'fa-credit-card', color: '#93a0b8' };
+    return { name: 'Card', icon: 'fa-credit-card', color: 'var(--text-light)' };
   };
 
   const brand = detectBrand(formData.cardNumber);
@@ -219,20 +219,20 @@ export default function PaymentPage() {
         {/* Left: Payment Form Card */}
         <div className="payment-form-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '10px' }}>
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: 0, color: '#0d1526' }}>
-              <i className="fas fa-shield-halved text-primary" style={{ color: '#00776e', marginRight: '10px' }}></i>
+            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
+              <i className="fas fa-shield-halved text-primary" style={{ color: 'var(--accent-strong)', marginRight: '10px' }}></i>
               Checkout &amp; Payment
             </h2>
-            <span style={{ fontSize: '0.85rem', color: '#00776e', background: 'rgba(0, 186, 167, 0.16)', padding: '4px 12px', borderRadius: '20px', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.85rem', color: 'var(--accent-strong)', background: 'rgba(57, 154, 170, 0.16)', padding: '4px 12px', borderRadius: '20px', fontWeight: 700 }}>
               <i className="fas fa-lock me-1"></i> 256-Bit SSL Encrypted
             </span>
           </div>
 
           {errorMessage && (
             <div style={{
-              background: '#fee2e2',
-              color: '#b91c1c',
-              border: '1px solid #f87171',
+              background: 'var(--danger-bg)',
+              color: 'var(--danger)',
+              border: '1px solid var(--danger-line)',
               padding: '12px 16px',
               borderRadius: '8px',
               marginBottom: '20px',
@@ -323,7 +323,7 @@ export default function PaymentPage() {
                 className={`payment-method-btn ${paymentMethod === 'cod' ? 'active' : ''}`}
                 onClick={() => setPaymentMethod('cod')}
               >
-                <i className="fas fa-hand-holding-dollar fa-lg" style={{ color: paymentMethod === 'cod' ? '#ffffff' : '#00776e' }}></i>
+                <i className="fas fa-hand-holding-dollar fa-lg" style={{ color: paymentMethod === 'cod' ? '#ffffff' : 'var(--accent-strong)' }}></i>
                 <span>Cash on Delivery (COD)</span>
               </button>
 
@@ -379,11 +379,11 @@ export default function PaymentPage() {
 
                   <div className="card-preview-bottom">
                     <div>
-                      <div style={{ fontSize: '0.68rem', color: '#93a0b8' }}>CARDHOLDER</div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-light)' }}>CARDHOLDER</div>
                       <div className="card-preview-name">{formData.cardName || formData.name || 'YOUR NAME'}</div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.68rem', color: '#93a0b8' }}>EXPIRES</div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-light)' }}>EXPIRES</div>
                       <div style={{ fontWeight: 700 }}>{formData.expiryDate || 'MM/YY'}</div>
                     </div>
                   </div>
@@ -444,15 +444,15 @@ export default function PaymentPage() {
             {/* PayPal Info Box */}
             {paymentMethod === 'paypal' && (
               <div style={{
-                background: '#f6f8fb',
-                border: '1px solid #e5e9f0',
+                background: 'var(--bg-page)',
+                border: '1px solid var(--border-subtle)',
                 borderRadius: '12px',
                 padding: '24px',
                 textAlign: 'center',
                 margin: '1.5rem 0'
               }}>
                 <i className="fab fa-paypal fa-3x" style={{ color: '#003087', marginBottom: '12px' }}></i>
-                <p style={{ color: '#6b768d', fontSize: '0.92rem', margin: 0 }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: 0 }}>
                   You will be securely redirected to PayPal to authorize your payment once you click Place Order.
                 </p>
               </div>
@@ -463,7 +463,7 @@ export default function PaymentPage() {
               disabled={submitting}
               className="btn-pay-now"
               style={{
-                background: paymentMethod === 'cod' ? '#00776e' : '#00776e',
+                background: paymentMethod === 'cod' ? 'var(--accent-strong)' : 'var(--accent-strong)',
                 marginTop: '1.5rem'
               }}
             >
@@ -486,25 +486,25 @@ export default function PaymentPage() {
 
         {/* Right: Order Summary Preview */}
         <div>
-          <div className="cart-summary-column" style={{ borderRadius: '16px', border: '1px solid #e5e9f0', position: 'sticky', top: '90px' }}>
+          <div className="cart-summary-column" style={{ borderRadius: '16px', border: '1px solid var(--border-subtle)', position: 'sticky', top: '90px' }}>
             <h3 className="summary-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>Order Summary</span>
-              <span style={{ fontSize: '0.88rem', color: '#00776e', fontWeight: 700 }}>{totalCount} item(s)</span>
+              <span style={{ fontSize: '0.88rem', color: 'var(--accent-strong)', fontWeight: 700 }}>{totalCount} item(s)</span>
             </h3>
 
             <div style={{ maxHeight: '300px', overflowY: 'auto', marginBottom: '16px' }}>
               {cart.map((item, idx) => (
-                <div key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '14px', borderBottom: '1px solid #f6f8fb', paddingBottom: '10px' }}>
+                <div key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '14px', borderBottom: '1px solid var(--bg-page)', paddingBottom: '10px' }}>
                   <img
                     src={item.image}
                     alt={item.title}
-                    style={{ width: '44px', height: '60px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #e5e9f0' }}
+                    style={{ width: '44px', height: '60px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#0d1526' }}>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: 'var(--text-main)' }}>
                       {item.title}
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#6b768d' }}>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                       Qty: {item.quantity} &bull; ${(item.price * item.quantity).toFixed(2)}
                     </div>
                   </div>
@@ -512,12 +512,12 @@ export default function PaymentPage() {
               ))}
             </div>
 
-            <div style={{ borderTop: '1px solid #e5e9f0', paddingTop: '12px', marginBottom: '8px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#6b768d', marginBottom: '6px' }}>
+            <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '12px', marginBottom: '8px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
                 <span>Subtotal</span>
                 <span>${grandTotal.toFixed(2)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#00776e', marginBottom: '6px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: 'var(--accent-strong)', marginBottom: '6px' }}>
                 <span>Courier Express Shipping</span>
                 <span style={{ fontWeight: 700 }}>FREE</span>
               </div>
@@ -525,11 +525,11 @@ export default function PaymentPage() {
 
             <div className="summary-row total" style={{ marginTop: 'auto', paddingTop: '12px' }}>
               <span style={{ fontWeight: 800 }}>Total Due</span>
-              <span style={{ fontWeight: 900, color: '#00776e' }}>${grandTotal.toFixed(2)}</span>
+              <span style={{ fontWeight: 900, color: 'var(--accent-strong)' }}>${grandTotal.toFixed(2)}</span>
             </div>
 
-            <div style={{ fontSize: '0.8rem', color: '#93a0b8', textAlign: 'center', marginTop: '16px' }}>
-              <i className="fas fa-truck-moving me-1" style={{ color: '#00776e' }}></i> Guaranteed doorstep delivery in 24 - 48 hours
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-light)', textAlign: 'center', marginTop: '16px' }}>
+              <i className="fas fa-truck-moving me-1" style={{ color: 'var(--accent-strong)' }}></i> Guaranteed doorstep delivery in 24 - 48 hours
             </div>
           </div>
         </div>

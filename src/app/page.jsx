@@ -51,7 +51,7 @@ export default function HomePage() {
       <section className="section-wrapper" data-aos="fade-up">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: '#fef3c7', color: '#d97706' }}>
+            <div className="section-title-icon" style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }}>
               <i className="fas fa-fire"></i>
             </div>
             Trending Best Sellers
@@ -71,7 +71,7 @@ export default function HomePage() {
       <section className="section-wrapper" data-aos="fade-up">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon" style={{ background: 'rgba(0, 186, 167, 0.12)', color: '#00776e' }}>
+            <div className="section-title-icon" style={{ background: 'rgba(57, 154, 170, 0.12)', color: 'var(--accent-strong)' }}>
               <i className="fas fa-book-open"></i>
             </div>
             Novels & Fiction
