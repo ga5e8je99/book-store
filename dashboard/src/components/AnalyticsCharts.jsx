@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import { API_BASE } from '../lib/api';
 
 export default function AnalyticsCharts({ orders = [], users = [], books = [] }) {
   const [activeTab, setActiveTab] = useState('revenue'); // 'revenue' | 'users'
@@ -450,7 +451,7 @@ export default function AnalyticsCharts({ orders = [], users = [], books = [] })
 
                   {/* Book Image */}
                   <img
-                    src={book.image}
+                    src={book.image && book.image.startsWith('/') ? API_BASE + book.image : book.image}
                     alt={book.title}
                     style={{
                       width: '36px',

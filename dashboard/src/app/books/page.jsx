@@ -351,7 +351,7 @@ export default function BooksManagerPage() {
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                             <img
-                              src={book.image}
+                              src={book.image && book.image.startsWith('/') ? API_BASE + book.image : book.image}
                               alt={book.title}
                               style={{
                                 width: '38px',

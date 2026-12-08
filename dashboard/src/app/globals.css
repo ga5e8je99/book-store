@@ -604,6 +604,16 @@ button {
 @media (max-width: 900px) {
   .dashboard-sidebar { display: none; }
   .dashboard-main { margin-left: 0; }
+  .dashboard-topbar {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 1rem;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar-title-area h2 { font-size: 1rem; gap: 8px; }
+  .topbar-actions { gap: 10px; margin-left: auto; }
+  .live-indicator { padding: 4px 10px; font-size: 0.74rem; }
 }
 
 
