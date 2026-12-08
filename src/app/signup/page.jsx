@@ -64,7 +64,7 @@ export default function SignupPage() {
         {/* Left Form Column */}
         <div className="auth-form-column">
           <h2 className="auth-title">Create Account</h2>
-          <p className="auth-subtitle">Join thousands of passionate book lovers across the globe.</p>
+          <p className="auth-subtitle">Sign up for a JWT-backed account.</p>
 
           {error && (
             <div style={{
@@ -163,4 +163,3 @@ export default function SignupPage() {
     </div>
   );
 }
-
