@@ -11,7 +11,6 @@ export default function BestSellerPage() {
   return (
     <div className="category-page-wrapper">
       <div className="category-hero">
-        <img src="/image/bestSeller.jpg" alt="Best Seller Banner" />
         <div className="category-hero-content">
           <h1>Trending Best Sellers</h1>
           <p>Top chart titles and critically acclaimed international bestsellers loved by millions.</p>

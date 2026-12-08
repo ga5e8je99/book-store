@@ -796,10 +796,10 @@ export default function ProfilePage() {
             <div className="address-display-box">
               <div className="address-name">{user?.name || 'Valued Customer'}</div>
               <div className="address-street">
-                {user?.address || '124 Market St, Suite 500'}
+                {user?.address || '12 El-Tahrir St, Dokki, Apt 4'}
               </div>
               <div className="address-city">
-                {user?.city || 'San Francisco, CA'}
+                {user?.city || 'Nasr City, Cairo'}
               </div>
               {user?.phone && (
                 <div className="address-phone">
@@ -964,7 +964,7 @@ export default function ProfilePage() {
                   className="form-control-custom"
                   value={editCity}
                   onChange={(e) => setEditCity(e.target.value)}
-                  placeholder="e.g. Cairo / San Francisco, CA"
+                  placeholder="e.g. Nasr City, Cairo"
                 />
               </div>
 

@@ -16,8 +16,8 @@ export default function PaymentPage() {
     name: '',
     email: '',
     phone: '',
-    address: '124 Market St, Suite 500',
-    city: 'San Francisco, CA',
+    address: '12 El-Tahrir St, Dokki, Apt 4',
+    city: 'Nasr City, Cairo',
     cardNumber: '',
     cardName: '',
     expiryDate: '',
@@ -293,7 +293,7 @@ export default function PaymentPage() {
                   type="text"
                   required
                   className="form-control-custom"
-                  placeholder="e.g. Cairo / San Francisco, CA"
+                  placeholder="e.g. Nasr City, Cairo"
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                 />

@@ -133,7 +133,7 @@ export default function Navbar() {
               </svg>
               <input
                 type="text"
-                placeholder="Search books, authors, genres..."
+                placeholder="Search books"
                 value={searchQuery}
                 onChange={handleSearchChange}
                 onFocus={() => searchQuery.trim() && setShowDropdown(true)}
