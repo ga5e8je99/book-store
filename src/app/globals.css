@@ -2048,9 +2048,17 @@ button {
   margin-bottom: 6px;
 }
 
+.category-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(21, 51, 82, 0.94) 0%, rgba(21, 51, 82, 0.78) 55%, rgba(21, 51, 82, 0.5) 100%);
+  pointer-events: none;
+}
+
 .category-hero-content p {
   font-size: 1rem;
-  color: var(--border-strong);
+  color: var(--on-dark-muted);
 }
 
 /* ==========================================================================

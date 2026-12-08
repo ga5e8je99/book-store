@@ -463,7 +463,7 @@ export default function PaymentPage() {
               disabled={submitting}
               className="btn-pay-now"
               style={{
-                background: paymentMethod === 'cod' ? 'var(--accent-strong)' : 'var(--accent-strong)',
+                background: paymentMethod === 'cod' ? 'var(--primary)' : 'var(--primary)',
                 marginTop: '1.5rem'
               }}
             >

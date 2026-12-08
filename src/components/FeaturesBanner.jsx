@@ -8,7 +8,7 @@ export default function FeaturesBanner() {
       desc: 'On all orders over $50'
     },
     {
-      icon: 'fa-shield-check',
+      icon: 'fa-shield-alt',
       title: 'Cash on Delivery Checkout',
       desc: 'Orders recorded in our database'
     },
