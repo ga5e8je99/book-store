@@ -84,7 +84,7 @@ export default function Navbar() {
     { href: '/story', label: 'Novels', icon: 'fa-book' },
     { href: '/science', label: 'Science', icon: 'fa-flask' },
     { href: '/bestsaller', label: 'Best Sellers', icon: 'fa-fire' },
-    { href: '/newbook', label: 'New Releases', icon: 'fa-sparkles' },
+    { href: '/newbook', label: 'New Releases', icon: 'fa-wand-magic-sparkles' },
   ];
 
   return (

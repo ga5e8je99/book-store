@@ -22,7 +22,7 @@ export default function NewReleasesPage() {
         <div className="section-header">
           <h2 className="section-title">
             <div className="section-title-icon" style={{ background: 'rgba(57, 154, 170, 0.16)', color: 'var(--accent-strong)' }}>
-              <i className="fas fa-sparkles"></i>
+              <i className="fas fa-wand-magic-sparkles"></i>
             </div>
             New Arrivals Catalog ({books.length})
           </h2>

@@ -96,7 +96,7 @@ export default function HeroSection() {
               <i className="fas fa-fire me-1"></i> Best Sellers
             </Link>
             <Link href="/newbook" className="hero-chip">
-              <i className="fas fa-sparkles me-1"></i> New Releases
+              <i className="fas fa-wand-magic-sparkles me-1"></i> New Releases
             </Link>
           </div>
 

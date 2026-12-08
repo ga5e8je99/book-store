@@ -33,7 +33,7 @@ export default function HomePage() {
       <section className="section-wrapper" data-aos="fade-up">
         <div className="section-header">
           <h2 className="section-title">
-            <div className="section-title-icon"><i className="fas fa-sparkles"></i></div>
+            <div className="section-title-icon"><i className="fas fa-wand-magic-sparkles"></i></div>
             Handpicked For You
           </h2>
           <Link href="/story" className="see-more-link">
