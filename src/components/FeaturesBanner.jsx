@@ -9,8 +9,8 @@ export default function FeaturesBanner() {
     },
     {
       icon: 'fa-shield-check',
-      title: 'Secure & Direct Payment',
-      desc: 'End-to-end encrypted checkout'
+      title: 'Cash on Delivery Checkout',
+      desc: 'Orders recorded in our database'
     },
     {
       icon: 'fa-headset',
@@ -19,8 +19,8 @@ export default function FeaturesBanner() {
     },
     {
       icon: 'fa-rotate-left',
-      title: 'Hassle-Free Returns',
-      desc: '30-day money-back guarantee'
+      title: 'Product & Order Dashboard',
+      desc: 'Manage books and recorded orders'
     }
   ];
 
@@ -48,4 +48,3 @@ export default function FeaturesBanner() {
     </section>
   );
 }
-
