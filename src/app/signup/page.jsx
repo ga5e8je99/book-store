@@ -153,11 +153,14 @@ export default function SignupPage() {
         <div className="auth-visual-column">
           <div className="auth-mark" aria-hidden="true">
             <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="34" width="9" height="66" rx="1.5" fill="#00baa7" />
-              <rect x="15" y="18" width="9" height="82" rx="1.5" fill="#00776e" />
-              <rect x="30" y="44" width="9" height="56" rx="1.5" fill="rgba(0,186,167,0.45)" />
-              <rect x="45" y="10" width="9" height="90" rx="1.5" fill="rgba(0,186,167,0.22)" />
-              <rect x="60" y="28" width="9" height="72" rx="1.5" fill="#00776e" />
+              <rect x="0" y="30" width="12" height="70" rx="1.5" fill="#00baa7" />
+              <rect x="17" y="16" width="10" height="84" rx="1.5" fill="#00776e" />
+              <rect x="32" y="40" width="13" height="60" rx="1.5" fill="rgba(0,186,167,0.45)" />
+              <rect x="50" y="8" width="11" height="92" rx="1.5" fill="rgba(0,186,167,0.22)" />
+              <rect x="66" y="26" width="10" height="74" rx="1.5" fill="#00776e" />
+              <g transform="rotate(12 92 100)">
+                <rect x="84" y="22" width="10" height="78" rx="1.5" fill="rgba(0,186,167,0.62)" />
+              </g>
               <path d="M0 108h220" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
               <path d="M0 116h110" stroke="rgba(0,186,167,0.6)" strokeWidth="1" />
             </svg>
