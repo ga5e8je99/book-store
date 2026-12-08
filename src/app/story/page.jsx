@@ -11,7 +11,6 @@ export default function StoryPage() {
   return (
     <div className="category-page-wrapper">
       <div className="category-hero">
-        <img src="/image/bannerstory.jpg" alt="Novels Banner" />
         <div className="category-hero-content">
           <h1>Novels &amp; Stories</h1>
           <p>Explore immersive literary epics, generational drama, and captivating storytelling.</p>

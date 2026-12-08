@@ -11,7 +11,6 @@ export default function NewReleasesPage() {
   return (
     <div className="category-page-wrapper">
       <div className="category-hero">
-        <img src="/image/new.jpg" alt="New Releases Banner" />
         <div className="category-hero-content">
           <h1>New Releases</h1>
           <p>Discover recently published masterpieces and newly arriving authors on the literary scene.</p>

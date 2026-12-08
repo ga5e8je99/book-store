@@ -11,7 +11,6 @@ export default function SciencePage() {
   return (
     <div className="category-page-wrapper">
       <div className="category-hero">
-        <img src="/image/science.jpg" alt="Science Banner" />
         <div className="category-hero-content">
           <h1>Science &amp; Technology</h1>
           <p>Pioneering astrophysical frontiers, living systems, and groundbreaking discoveries.</p>
