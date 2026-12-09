@@ -190,8 +190,10 @@ button {
 /* Search Box with Autocomplete */
 .search-container {
   position: relative;
-  flex: 1;
-  max-width: 320px;
+  flex: 0 0 220px;
+  width: 220px;
+  max-width: 220px;
+  min-width: 0;
 }
 
 .search-input-wrapper {
