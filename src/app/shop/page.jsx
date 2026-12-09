@@ -69,7 +69,7 @@ export default function ShopCartPage() {
       <div className="cart-layout-grid">
         {/* Left: Items Column */}
         <div className="cart-items-column">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+          <div className="cart-header-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
             <h2 className="cart-header-title" style={{ margin: 0 }}>
               <i className="fas fa-shopping-bag text-primary" style={{ color: 'var(--accent-strong)' }}></i>
               Shopping Bag ({totalCount})

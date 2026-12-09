@@ -4378,3 +4378,38 @@ button {
   .nav-menu { gap: 2px; }
   .nav-item .nav-link { padding: 8px 7px; font-size: 0.85rem; gap: 5px; }
 }
+
+/* ==========================================================================
+   Cart rows stack on phones: image, title, then price and stepper on one line
+   ========================================================================== */
+@media (max-width: 640px) {
+  .cart-page-wrapper { padding: 0.75rem 0.9rem 3rem; }
+  .cart-items-column { padding: 1.15rem; }
+  .cart-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin-bottom: 1.1rem !important;
+  }
+  .cart-header-title { font-size: 1.2rem; white-space: nowrap; gap: 8px; }
+  .cart-item-row {
+    grid-template-columns: 64px 1fr auto auto;
+    grid-template-areas:
+      "img title title remove"
+      "img cat   cat   cat"
+      "img price price ctrl";
+    gap: 3px 10px;
+    align-items: center;
+    padding: 1rem 0;
+  }
+  .cart-item-img { grid-area: img; width: 64px; height: 86px; align-self: start; }
+  .cart-item-details { display: contents; }
+  .cart-item-details h4 { grid-area: title; font-size: 0.95rem; line-height: 1.25; margin: 0; }
+  .cart-item-category { grid-area: cat; font-size: 0.72rem; margin: 0; }
+  .cart-item-unit-price { grid-area: price; font-size: 0.9rem; white-space: nowrap; }
+  .cart-item-controls { grid-area: ctrl; justify-self: end; }
+  .cart-item-remove-btn { grid-area: remove; justify-self: end; align-self: center; padding: 6px; }
+  .cart-item-ctrl-btn { width: 28px; height: 28px; }
+  .cart-item-qty-display { width: 30px; }
+  .cart-summary-column { padding: 1.15rem; }
+}

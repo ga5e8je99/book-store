@@ -636,3 +636,76 @@ button {
 
 /* Keep row action buttons on one line */
 .admin-table td:last-child { white-space: nowrap; }
+
+/* ==========================================================================
+   Small screens: data tables become stacked cards, no cut-off columns
+   ========================================================================== */
+@media (max-width: 700px) {
+  .data-table-wrapper { overflow-x: visible; }
+  .admin-table, .admin-table tbody { display: block; width: 100%; }
+  .admin-table thead { display: none; }
+  .admin-table tr {
+    display: block;
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    background: var(--bg-card);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(21, 51, 82, 0.06);
+  }
+  .admin-table td {
+    display: block;
+    width: 100% !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px dashed var(--border-card);
+    font-size: 0.88rem;
+    text-align: left;
+    white-space: normal !important;
+    overflow: visible;
+  }
+  .admin-table tr td:last-child { border-bottom: none; padding-bottom: 0 !important; }
+  .admin-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .admin-table tr:hover td { background: transparent; }
+  .admin-table td[data-label="Actions"] { white-space: nowrap !important; }
+  .admin-table td[data-label="Action"], .admin-table td:first-child { text-align: left !important; }
+  .admin-table td[data-label="Actions"]::before { margin-bottom: 6px; }
+}
+
+/* ==========================================================================
+   Orders log: real column widths, one line per cell on desktop
+   ========================================================================== */
+.orders-table { table-layout: fixed; width: 100%; }
+.orders-table th, .orders-table td { padding: 12px 8px; }
+.orders-table td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.orders-table .badge-status { white-space: nowrap; font-size: 0.66rem; padding: 3px 7px; }
+.orders-table select { width: 100%; max-width: 100%; }
+.orders-table th:nth-child(1) { width: 34px; }
+.orders-table th:nth-child(2) { width: 13%; }
+.orders-table th:nth-child(3) { width: 15%; }
+.orders-table th:nth-child(4) { width: 20%; }
+.orders-table th:nth-child(5) { width: 8%; }
+.orders-table th:nth-child(6) { width: 10%; }
+.orders-table th:nth-child(7) { width: 11%; }
+.orders-table th:nth-child(8) { width: 15%; }
+.orders-table th:nth-child(9) { width: 8%; }
+
+/* Tablets: let the columns size to their content and scroll instead of truncating */
+@media (max-width: 1000px) and (min-width: 701px) {
+  .orders-table { table-layout: auto; }
+  .orders-table td { white-space: nowrap; }
+}
+
+/* Phones: keep the panel action buttons on one line each */
+@media (max-width: 480px) {
+  .panel-header { flex-wrap: wrap; gap: 10px; }
+  .panel-header button { font-size: 0.76rem !important; padding: 7px 10px !important; white-space: nowrap; }
+}

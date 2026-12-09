@@ -10,6 +10,13 @@ export default function OrdersSalesPage() {
   const [statusFilter, setStatusFilter] = useState('All');
   const [toastMessage, setToastMessage] = useState(null);
   const [selectedIds, setSelectedIds] = useState([]);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  useEffect(() => {
+    if (!confirmClear) return;
+    const timer = setTimeout(() => setConfirmClear(false), 6000);
+    return () => clearTimeout(timer);
+  }, [confirmClear]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -70,7 +77,7 @@ export default function OrdersSalesPage() {
   };
 
   const handleClearTestOrders = async () => {
-    if (confirm('Are you sure you want to delete all legacy test transactions and keep only real customer orders with items?')) {
+    {
       try {
         const res = await fetch(`${API_BASE}/api/orders`, {
           method: 'DELETE',
@@ -193,14 +200,21 @@ export default function OrdersSalesPage() {
             Customer Orders Log
           </h3>
 
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <button
               type="button"
-              onClick={handleClearTestOrders}
+              onClick={() => {
+                if (!confirmClear) {
+                  setConfirmClear(true);
+                  return;
+                }
+                setConfirmClear(false);
+                handleClearTestOrders();
+              }}
               style={{
-                background: 'var(--danger)',
-                color: '#ffffff',
-                border: 'none',
+                background: confirmClear ? 'var(--danger)' : 'transparent',
+                color: confirmClear ? '#ffffff' : 'var(--danger)',
+                border: '1px solid var(--danger)',
                 padding: '8px 14px',
                 borderRadius: '6px',
                 fontWeight: 600,
@@ -208,11 +222,12 @@ export default function OrdersSalesPage() {
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px'
+                gap: '6px',
+                marginRight: '10px'
               }}
               title="Delete dummy test orders and keep only real orders"
             >
-              <i className="fas fa-trash-alt"></i> Clean Test Orders
+              <i className="fas fa-trash-alt"></i> {confirmClear ? 'Click again to confirm' : 'Clean Test Orders'}
             </button>
             <button type="button" className="btn-primary-admin" onClick={fetchOrders}>
               <i className="fas fa-sync-alt"></i> Refresh Log
@@ -312,7 +327,7 @@ export default function OrdersSalesPage() {
             )}
 
             <div className="data-table-wrapper">
-              <table className="admin-table">
+              <table className="admin-table orders-table">
                 <thead>
                   <tr>
                     <th style={{ width: '40px', textAlign: 'center' }}>
@@ -352,10 +367,10 @@ export default function OrdersSalesPage() {
                             style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                           />
                         </td>
-                        <td style={{ fontFamily: 'monospace', fontWeight: 800, color: 'var(--primary)' }}>
+                        <td data-label="Order" style={{ fontFamily: 'monospace', fontWeight: 800, color: 'var(--primary)' }}>
                           {ord.orderId ? `#${ord.orderId}` : `#${ord._id?.slice(-8) || 'ORD'}`}
                         </td>
-                      <td>
+                      <td data-label="Customer">
                         <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>
                           {ord.customerName || ord.cardName || 'Valued Customer'}
                         </div>
@@ -370,18 +385,18 @@ export default function OrdersSalesPage() {
                           </div>
                         )}
                       </td>
-                      <td>
+                      <td data-label="Payment Type">
                         <span className={`badge-status ${isCod ? 'badge-success' : 'badge-indigo'}`}>
                           {isCod ? 'Cash on Delivery (COD)' : (ord.paymentMethod || 'Credit Card')}
                         </span>
                       </td>
-                      <td style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                        {isCod ? 'Cash Payment to Courier' : (ord.cardNumber || 'Standard')}
+                      <td data-label="Method" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                        {isCod ? 'Cash' : (ord.cardNumber || 'Standard')}
                       </td>
-                      <td style={{ fontWeight: 800, color: 'var(--primary)', fontSize: '1rem' }}>
+                      <td data-label="Amount" style={{ fontWeight: 800, color: 'var(--primary)', fontSize: '1rem' }}>
                         ${Number(ord.amount).toFixed(2)}
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <span className={`badge-status ${
                           ord.status === 'delivered' || ord.status === 'success' || ord.status === 'completed'
                             ? 'badge-success'
@@ -394,7 +409,7 @@ export default function OrdersSalesPage() {
                           {ord.status || 'processing'}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Update Status">
                         <select
                           value={ord.status || 'processing'}
                           onChange={(e) => handleStatusChange(ord._id || ord.id || ord.orderId, e.target.value)}
@@ -414,25 +429,14 @@ export default function OrdersSalesPage() {
                           <option value="cancelled">Cancelled</option>
                         </select>
                       </td>
-                      <td style={{ textAlign: 'center' }}>
+                      <td data-label="Action" style={{ textAlign: 'center' }}>
                         <button
                           type="button"
+                          className="btn-action-icon btn-danger"
                           onClick={() => handleDeleteOrder(ord._id || ord.id || ord.orderId)}
                           title="Delete this order permanently"
-                          style={{
-                            background: 'transparent',
-                            border: '1px solid var(--danger)',
-                            color: 'var(--danger)',
-                            borderRadius: '6px',
-                            padding: '5px 10px',
-                            cursor: 'pointer',
-                            fontSize: '0.82rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px'
-                          }}
                         >
-                          <i className="fas fa-trash-alt"></i> Delete
+                          <i className="fas fa-trash-alt"></i>
                         </button>
                       </td>
                     </tr>

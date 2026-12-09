@@ -348,7 +348,7 @@ export default function BooksManagerPage() {
                             style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary)' }}
                           />
                         </td>
-                        <td>
+                        <td data-label="Book">
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                             <img
                               src={book.image && book.image.startsWith('/') ? API_BASE + book.image : book.image}
@@ -369,27 +369,27 @@ export default function BooksManagerPage() {
                             </div>
                           </div>
                         </td>
-                    <td>
+                    <td data-label="Category">
                       <span className="badge-status badge-indigo">
                         {book.category}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 800, color: 'var(--primary)' }}>
+                    <td data-label="Price" style={{ fontWeight: 800, color: 'var(--primary)' }}>
                       ${Number(book.price).toFixed(2)}
                     </td>
-                    <td>
-                      <span style={{ color: book.stock < 10 ? 'var(--danger)' : '#ffffff', fontWeight: 600 }}>
+                    <td data-label="Stock">
+                      <span style={{ color: book.stock < 10 ? 'var(--danger)' : 'var(--text-muted)', fontWeight: 600 }}>
                         {book.stock || 50} in stock
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Badge">
                       {book.badge ? (
                         <span className="badge-status badge-warning">{book.badge}</span>
                       ) : (
                         <span style={{ color: 'var(--text-light)', fontSize: '0.8rem' }}>None</span>
                       )}
                     </td>
-                    <td>
+                    <td data-label="Actions">
                       <button
                         type="button"
                         className="btn-action-icon"
