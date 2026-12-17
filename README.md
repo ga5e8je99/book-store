@@ -1,3 +1,5 @@
+![Project cover](assets/cover.png)
+
 # BookStore
 
 A demo online bookstore built with Next.js and React. It is a practice project, not a production shop.
