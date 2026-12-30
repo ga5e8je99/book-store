@@ -43,6 +43,52 @@ npm run server         # optional: Express server (needs DB in .env)
 
 Environment variables are listed in `.env.example`: `DATABASE_URL` (PostgreSQL, required), `PORT`, `NODE_ENV`, `DB` (MongoDB connection string, Express server only), `JWT_SECRET`, `JWT_EXPIRE_IN`, `JWT_COOKIE_EXPIRE_IN`. In production the login and signup routes fail if `JWT_SECRET` is not set. Never commit a real `.env`.
 
+## GraphQL API
+
+`/api/graphql` is a second way into the same PostgreSQL tables. It is a schema
+and a set of resolvers, not a wrapper over the REST routes: the queries run
+their own SQL through `src/lib/db.js`.
+
+- `src/lib/graphql/typeDefs.mjs` - the schema (Book, User, Order, CatalogSummary, the inputs)
+- `src/lib/graphql/resolvers.mjs` - the resolvers, with the SQL for each field
+- `src/lib/graphql/index.mjs` - one executable schema
+- `src/app/api/graphql/route.js` - the Next.js route handler (GraphQL Yoga)
+- `scripts/graphql-smoke.mjs` - sends a query, a mutation and a bad request to a running server
+
+```bash
+npm run dev
+open http://localhost:3000/api/graphql     # GraphiQL, the in-browser IDE
+node scripts/graphql-smoke.mjs             # or run the checks from a terminal
+```
+
+Two things it does that the REST routes do not:
+
+- `catalogSummary` returns the catalog totals, the order totals and the
+  per-category counts in one request, computed by three SQL aggregates instead
+  of counted in JavaScript on the client.
+- `placeOrder` computes the total from the book prices in the database. The
+  client sends book ids and quantities; it cannot name its own price. An
+  unknown book or a quantity over stock comes back as an `errors` entry, not a
+  crash and not a half-written order.
+
+```graphql
+{
+  catalogSummary { titles stock averagePrice orders revenue categories { category titles } }
+  books(category: "Science", limit: 3) { id title price stock }
+}
+```
+
+```graphql
+mutation {
+  placeOrder(input: {
+    customerName: "Test", customerEmail: "test@example.com"
+    items: [{ bookId: "bk_1", quantity: 2 }]
+  }) { order { orderId amount status } errors { field message } }
+}
+```
+
+The REST routes are untouched; the cart and checkout pages still use them.
+
 ## Tech
 
 Next.js 16, React 19, bcryptjs, jsonwebtoken, PostgreSQL (`pg`), Express 4, Mongoose 8.
